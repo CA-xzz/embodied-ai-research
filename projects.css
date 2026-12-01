@@ -1,4 +1,9 @@
 /* Shared navigation for the research projects. */
+.project-tech{display:flex;flex-wrap:wrap;gap:7px 9px;padding:0;margin:25px 0 0;list-style:none}
+.project-tech li{font-size:.875rem;line-height:1.6;padding:3px 10px;border:1px solid #e2d9ec;border-radius:5px;color:#6d5a7b;background:#f7f4fa}
+.harness-project h1 .project-title-context{display:block;font-size:clamp(1.25rem,2vw,1.75rem);line-height:1.5;font-weight:500;letter-spacing:0;color:var(--muted);margin-bottom:10px}
+.smolvla-project .ov-hero h1{font-size:clamp(1.875rem,2.8vw,2.5rem);line-height:1.4}
+.harness-project .architecture-reading h3:not(:first-child){margin-top:24px}
 html{scroll-padding-top:145px}
 .project-header{position:sticky;top:0;z-index:40;background:rgba(252,251,254,.96);backdrop-filter:blur(18px);border-bottom:1px solid #e2dde8;color:#292532;font-family:Inter,'DM Sans',-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif}
 .project-bar{width:min(1180px,calc(100% - 80px));min-height:73px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:28px}

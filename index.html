@@ -5,10 +5,10 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <meta content="#66508f" name="theme-color"/>
-<title>Agent Harness · 具身智能研究</title>
-<meta content="以 Code-as-Policy 连接多模态规划、几何控制与 VLA Skill。了解 Agent Harness 的架构、三个 RoboCasa 任务的实验结果与执行视频。" name="description"/>
-<meta content="Agent Harness · 具身任务的规划与执行" property="og:title"/>
-<meta content="规划、技能与反馈如何组成完整的具身任务执行系统。三个 RoboCasa 任务，16/30 完整任务成功。" property="og:description"/>
+<title>面向长程操作的具身智能 Agent Harness · 具身智能研究</title>
+<meta content="面向长程操作构建具身智能 Agent Harness，结合 VLM 规划、统一 Skill API 与受限 Python Runtime，在 RoboCasa365 三项多阶段任务中达到 53.3% 总体成功率，并完成真机长程操作验证。" name="description"/>
+<meta content="面向长程操作的具身智能 Agent Harness" property="og:title"/>
+<meta content="VLM 高层规划、几何与学习型技能混合编排、反馈驱动恢复与闭环重规划。RoboCasa365 三项任务总体成功率 53.3%，较 SmolVLA 基线提升 53.3 个百分点。" property="og:description"/>
 <meta content="website" property="og:type"/>
 <meta content="https://ca-xzz.github.io/embodied-ai-research/" property="og:url"/>
 <meta content="https://ca-xzz.github.io/embodied-ai-research/assets/agent-harness-illustration.png" property="og:image"/>
@@ -18,16 +18,16 @@
 <link href="./projects.css" rel="stylesheet"/><script defer="" src="./projects.js"></script></head>
 <body class="harness-project">
 <a class="skip-link" href="#main">跳至正文</a>
-<header class="project-header"><div class="project-bar"><a aria-label="具身智能研究首页" class="research-brand" href="./"><svg aria-hidden="true" height="31" viewbox="0 0 31 32" width="29"><path d="M3 5h8l7 11-7 11H3M13 5h8l7 11-7 11h-8" fill="none" stroke="currentColor" stroke-width="2"></path><circle cx="18" cy="16" fill="#ba674b" r="3"></circle></svg><span>具身智能研究</span></a><nav aria-label="选择项目" class="project-switch"><a href="./pi05/">π0.5 真机微调</a><a href="./smolvla-rl/">SmolVLA-RL</a><a aria-current="page" href="./">Agent Harness</a></nav></div><div class="project-subbar"><div class="project-subbar-inner"><span class="project-subtitle">具身任务的规划与执行</span><nav aria-label="当前项目章节" class="section-nav"><a href="#top">项目概览</a><a href="#architecture">系统架构</a><a href="#experiments">实验结果</a><a href="#videos">任务视频</a></nav></div></div></header>
+<header class="project-header"><div class="project-bar"><a aria-label="具身智能研究首页" class="research-brand" href="./"><svg aria-hidden="true" height="31" viewbox="0 0 31 32" width="29"><path d="M3 5h8l7 11-7 11H3M13 5h8l7 11-7 11h-8" fill="none" stroke="currentColor" stroke-width="2"></path><circle cx="18" cy="16" fill="#ba674b" r="3"></circle></svg><span>具身智能研究</span></a><nav aria-label="选择项目" class="project-switch"><a href="./pi05/">π0.5 真机微调</a><a href="./smolvla-rl/">SmolVLA-RL</a><a aria-current="page" href="./">Agent Harness</a></nav></div><div class="project-subbar"><div class="project-subbar-inner"><span class="project-subtitle">长程操作的规划与闭环执行</span><nav aria-label="当前项目章节" class="section-nav"><a href="#top">项目概览</a><a href="#architecture">系统架构</a><a href="#experiments">实验结果</a><a href="#videos">任务视频</a></nav></div></div></header>
 <main id="main">
 <section class="hero section-wrap" id="top">
 <div class="hero-copy">
 <p class="eyebrow"><span></span> EMBODIED AGENT SYSTEMS</p>
-<h1>Agent Harness</h1>
+<h1><span class="project-title-context">面向长程操作的具身智能 </span>Agent Harness</h1>
 <h2>把规划、技能和反馈<br/>连接到任务执行中</h2>
-<p class="hero-description">以可执行 Python 组织多阶段操作，让 VLA 与几何控制技能在同一运行时中协同工作。</p>
+<p class="hero-description">利用 VLM 动态生成 Python Policy，统一编排几何控制与 SmolVLA 学习型技能，通过执行反馈实现任务恢复与闭环重规划。</p>
 <div class="hero-actions"><a class="button primary" href="#architecture">查看系统架构</a><a class="button secondary" href="#videos"><svg aria-hidden="true" height="17" viewbox="0 0 15 17" width="15"><path d="M3 2l10 6.5L3 15z" fill="currentColor"></path></svg>观看任务视频</a></div>
-<p class="tech-line">Code-as-Policy <span>·</span> VLA Skill <span>·</span> RoboCasa / RoboSuite</p>
+<ul class="project-tech" aria-label="技术栈"><li>VLM</li><li>Code-as-Policy</li><li>Agent Harness</li><li>Skill Orchestration</li><li>Python Runtime</li><li>RoboCasa365</li></ul>
 </div>
 <div class="hero-visual">
 <div class="scene-caption"><span>AGENT × ROBOT</span><span>规划与执行</span></div>
@@ -44,7 +44,7 @@
 </div>
 <section class="section-wrap content-section" id="architecture">
 <div class="section-heading"><div><p class="eyebrow">SYSTEM ARCHITECTURE</p><h2>以代码连接规划、动作与状态反馈</h2></div><p>VLM 负责生成任务策略。<br/>Harness 组织执行，VLA 提供动作。</p></div>
-<p class="section-lead">任务策略以 Python 表达分支、循环和技能调用。Harness 将模型输出接入受限运行器，统一管理技能接口、动作预算和执行结果，让下一步操作依据环境中的实际状态展开。</p>
+<p class="section-lead">构建 Code-as-Policy Planner，利用 VLM 根据语言指令、场景观测及历史执行反馈动态生成 Python Policy，通过条件判断、循环控制与 Skill 调用实现多阶段任务规划。</p>
 <div class="architecture technical-architecture">
 <div class="arch-top"><span>语言指令</span><span>三视角 RGB</span><span>机器人与场景状态</span></div>
 <div class="arch-body">
@@ -58,18 +58,18 @@
 <button aria-pressed="false" class="arch-node" data-stage="registry" type="button"><small>Skill Registry</small><strong>技能注册与分发</strong><span>参数绑定 / 异常捕获 / 计时</span><code>SkillResult</code></button>
 </div>
 <div class="skills-branch technical-skills">
-<div><span class="branch-label">几何与控制技能</span><h4>显式控制与物理检查</h4><p><code>move()</code><span>路径规划与笛卡尔跟踪</span></p><p><code>grasp()</code><span>碰撞筛选、接触与稳定抬升</span></p><p><code>place()</code><span>支撑面定位、释放与放置检查</span></p><p class="other-skills">press · open · close · wait_until</p></div>
-<div><span class="branch-label">VLA Skill</span><h4>学习型动作策略</h4><p class="vla-input">3 路 RGB + 16 维状态 + task_label</p><div class="vla-model">SmolVLA <span>50 步动作块 / 12 维动作</span></div><p class="vla-check">逐步执行动作，检查 <code>until</code><br/>达到条件或用完 <code>max_steps</code> 后返回</p></div>
+<div><span class="branch-label">几何与控制技能</span><h4>统一 Skill API · 几何控制</h4><p><code>move()</code><span>路径规划与笛卡尔跟踪</span></p><p><code>grasp()</code><span>碰撞筛选、接触与稳定抬升</span></p><p><code>place()</code><span>支撑面定位、释放与放置检查</span></p><p class="other-skills">press · open · close · wait_until</p></div>
+<div><span class="branch-label">VLA Skill</span><h4>SmolVLA 学习型技能</h4><p class="vla-input">3 路 RGB + 16 维状态 + task_label</p><div class="vla-model">SmolVLA <span>50 步动作块 / 12 维动作</span></div><p class="vla-check">逐步执行动作，检查 <code>until</code><br/>达到条件或用完 <code>max_steps</code> 后返回</p></div>
 </div>
-<div class="environment-node"><strong>RoboCasa / RoboSuite</strong><span>env.step(action) · 物理状态 · predicates</span></div>
+<div class="environment-node"><strong>RoboCasa365</strong><span>env.step(action) · 物理状态 · predicates</span></div>
 <div class="feedback-line"><span aria-hidden="true">↶</span> ok / message / data / steps / elapsed_seconds 写回 Context</div>
 </div>
 </div>
-<div aria-live="polite" class="arch-detail"><span class="detail-label">实现细节</span><div><h3 id="stage-title">VLM Planner · 生成可执行策略</h3><p id="stage-description">规划器接收图像、结构化观测、近期技能结果，以及每个技能的函数签名和完成条件。输出 Python 代码，由 Runtime 执行。</p></div><span class="detail-hint">点击模块查看</span></div>
+<div aria-live="polite" class="arch-detail"><span class="detail-label">实现细节</span><div><h3 id="stage-title">VLM Planner · 生成可执行策略</h3><p id="stage-description">规划器根据语言指令、场景观测、历史执行反馈及 Skill API 动态生成 Python Policy，通过条件判断、循环与技能调用组织长程操作。</p></div><span class="detail-hint">点击模块查看</span></div>
 </div>
 <div class="mechanism-grid">
-<article><h3>代码如何进入运行器</h3><p>先解析抽象语法树（AST），只接受允许的语法节点与函数名。策略可调用注册技能和有限的内置函数，禁止导入模块与访问对象属性。</p><div class="mechanism-spec"><span>有限循环</span><span>操作次数限制</span><span>执行时间预算</span></div></article>
-<article><h3>技能如何判断完成</h3><p>Registry 绑定参数并统一记录结果，前置条件与后置检查在技能内部执行。例如抓取需要双指接触、抬升与稳定保持；放置需要释放后的支撑与落点满足条件。</p><div class="mechanism-spec"><span>双指接触</span><span>稳定抬升</span><span>抓持漂移检查</span></div></article>
+<article><h3>Execution Runtime · 受限代码执行</h3><p>先解析抽象语法树（AST），只接受允许的语法节点与函数名。策略可调用注册技能和有限的内置函数，禁止导入模块与访问对象属性。</p><div class="mechanism-spec"><span>有限循环</span><span>操作次数限制</span><span>执行时间预算</span></div></article>
+<article><h3>Skill Registry · 技能调度与结果校验</h3><p>Registry 绑定参数并统一记录结果，前置条件与后置检查在技能内部执行。例如抓取需要双指接触、抬升与稳定保持；放置需要释放后的支撑与落点满足条件。</p><div class="mechanism-spec"><span>双指接触</span><span>稳定抬升</span><span>抓持漂移检查</span></div></article>
 </div>
 <div class="technical-example">
 <div class="example-heading"><div><p class="eyebrow">CONTROL HANDOFF</p><h3>用停止条件定义 VLA 的调用边界</h3></div><a class="text-link" href="#coffee-demo">查看咖啡任务视频</a></div>
@@ -92,23 +92,23 @@
 </div>
 <div class="recovery-paths"><div><span class="path-label">同轮接续</span><p>当前策略依据返回值与新观测继续执行。此咖啡回合随后调用 <code>press()</code>，启动设备并完成任务。</p></div><div><span class="path-label">重新规划</span><p>策略结束或发生执行异常后，若任务未完成且仍有预算，Harness 重新观测，将结果交给 Planner。重规划受回合预算与次数上限约束。</p></div></div>
 </div>
-<div class="architecture-reading"><h3>这套结构如何连接 Agent 与 VLA</h3><p>VLA 在观测与指令的条件下持续预测动作；Harness 在任务层维护进展、选择技能和处理结果。两者通过明确的技能接口组合：VLA 获得执行预算与停止条件，返回的物理结果参与后续分支与规划。几何控制使用同一套调用与反馈流程，因此一个任务可以交替使用两类技能。</p></div>
+<div class="architecture-reading"><h3>Lifecycle Hooks · 反馈驱动的任务恢复</h3><p>通过 Task Context、Skill Registry、Execution Runtime 与 Lifecycle Hooks，统一管理上下文、结构化环境观测、技能调度与受限代码执行。结合执行预算管理、异常捕获与结果校验，将反馈用于任务恢复和闭环重规划。</p><h3>统一 Skill API · 混合技能编排</h3><p>封装移动、抓取、放置及设备操作等几何控制技能，集成 SmolVLA 学习型技能。两类技能使用统一的调用接口与反馈格式，由高层策略混合编排并分层执行。</p></div>
 </section>
 <section class="experiment-section" id="experiments"><div class="section-wrap content-section">
 <div class="section-heading"><div><p class="eyebrow">EXPERIMENTS</p><h2>三个任务，完整任务成功率</h2></div><a class="text-link download-link" download="" href="assets/results.csv">下载实验主表 CSV</a></div>
-<p class="section-lead">每个方法在吐司、咖啡和瓶子分类任务上各运行 10 回合。按 RoboCasa 官方完整任务条件统计成功。</p>
+<p class="section-lead">在 RoboCasa365 的吐司、咖啡和瓶子分类三项多阶段操作任务中，对比多个 VLA 与 Agent Harness 的任务成功率及执行效率。每种方法在每项任务上运行 10 回合，下表按官方完整任务条件统计成功率。</p>
 <div aria-label="实验结果表，可横向滚动" class="table-scroll" role="region" tabindex="0"><table><caption class="sr-only">五种方法在三个任务上的成功回合数与成功率</caption><thead><tr><th scope="col">方法</th><th scope="col">吐司</th><th scope="col">咖啡</th><th scope="col">瓶子</th><th scope="col">总体</th></tr></thead><tbody>
 <tr><th scope="row">SmolVLA <span>目标任务微调</span></th><td>0/10 <span>（0%）</span></td><td>0/10 <span>（0%）</span></td><td>0/10 <span>（0%）</span></td><td>0/30 <span>（0%）</span></td></tr>
 <tr><th scope="row">GR00T N1.5 <span>官方任务组微调</span></th><td>0/10 <span>（0%）</span></td><td>1/10 <span>（10%）</span></td><td>7/10 <span>（70%）</span></td><td>8/30 <span>（26.7%）</span></td></tr>
 <tr><th scope="row">π0.5 <span>官方 Human300</span></th><td>0/10 <span>（0%）</span></td><td>0/10 <span>（0%）</span></td><td>0/10 <span>（0%）</span></td><td>0/30 <span>（0%）</span></td></tr>
 <tr><th scope="row">π0.5 <span>第三方瓶子专项微调</span></th><td>0/10 <span>（0%）</span></td><td>0/10 <span>（0%）</span></td><td>4/10 <span>（40%）</span></td><td>4/30 <span>（13.3%）</span></td></tr>
-<tr class="highlight-row"><th scope="row">Agent harness</th><td>6/10 <span>（60%）</span></td><td>3/10 <span>（30%）</span></td><td>7/10 <span>（70%）</span></td><td>16/30 <span>（53.3%）</span></td></tr>
+<tr class="highlight-row"><th scope="row">Agent Harness</th><td>6/10 <span>（60%）</span></td><td>3/10 <span>（30%）</span></td><td>7/10 <span>（70%）</span></td><td>16/30 <span>（53.3%）</span></td></tr>
 </tbody></table></div>
 <div class="result-note"><span>结果观察</span><p>Harness 的总体成功率为 <strong>53.3%</strong>，相对直接运行 SmolVLA 提高 <strong>53.3 个百分点</strong>。瓶子任务与 GR00T N1.5 同为 70%；咖啡任务成功率为 30%，仍是三个任务中最低的一项。</p></div>
 </div></section>
 <section class="section-wrap content-section" id="videos">
 <div class="section-heading"><div><p class="eyebrow">TASK DEMONSTRATIONS</p><h2>在执行中观察 Harness</h2></div><span class="section-side-note">6 段仿真视频 · 1 段实机视频</span></div>
-<p class="section-lead">三个仿真任务分别展示完整回合与关键过程节选，三视角画面下方同步显示规划决策、技能调用和执行反馈。最后展示真实场景中的任务执行。</p>
+<p class="section-lead">三个仿真任务分别展示完整回合与关键过程节选，三视角画面下方同步显示规划决策、技能调用和执行反馈。进一步展示真机长程操作中的多阶段技能编排与闭环执行。</p>
 <div class="video-tools"><p>节选来自对应的同一回合。播放按仿真时间展开，反馈处保留阅读停顿。</p><label for="playback-rate">播放速度 <select id="playback-rate"><option value="1">1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></label></div>
 <article class="task-demo" id="toast-demo"><div class="task-heading"><div><h3>吐司 <span>GetToastedBread</span></h3><p>启动烤面包机，等待吐司完成，取出并装盘。</p></div><span class="task-result">6 / 10 成功</span></div><div class="video-grid">
 <figure class="video-card"><video aria-label="吐司任务完整成功回合" controls="" playsinline="" poster="assets/toast-full.jpg" preload="none"><source src="assets/toast-full.mp4" type="video/mp4"/>浏览器不支持视频播放，请下载视频观看。</video><figcaption><div><strong>完整回合</strong><span>完整执行 · 1:51</span></div><p>从 VLA 尝试启动设备，到调整姿态、等待、取出吐司并装盘。</p><a download="" href="assets/toast-full.mp4">下载视频</a></figcaption></figure>
@@ -123,7 +123,7 @@
 <figure class="video-card"><video aria-label="瓶子分类节选，抓取失败后的重新规划" controls="" playsinline="" poster="assets/bottles-excerpt.jpg" preload="none"><source src="assets/bottles-excerpt.mp4" type="video/mp4"/></video><figcaption><div><strong>抓取失败后的重新规划</strong><span>同回合节选 · 0:40</span></div><p>VLA 与首次几何抓取均未通过稳定抬升检查，下一轮规划接续抓取与搬运。</p><a download="" href="assets/bottles-excerpt.mp4">下载视频</a></figcaption></figure>
 </div></article>
 <article class="task-demo real-scene-demo" id="real-scene-demo">
-<div class="task-heading"><div><h3>真实场景任务执行</h3><p>真实桌面场景中的机器人任务执行。</p></div></div>
+<div class="task-heading"><div><h3>真机长程操作验证</h3><p>在真实桌面场景中完成长程操作任务验证，评估多阶段技能编排与闭环执行能力。</p></div></div>
 <figure class="video-card real-scene-card">
 <video aria-label="真实场景任务执行视频" controls="" playsinline="" poster="assets/real-scene-task.jpg" preload="none" width="960" height="1674"><source src="assets/real-scene-task.mp4" type="video/mp4"/>浏览器不支持视频播放，请下载视频观看。</video>
 <figcaption><div><strong>实机演示</strong><span>0:48</span></div><a download="" href="assets/real-scene-task.mp4">下载视频</a></figcaption>
