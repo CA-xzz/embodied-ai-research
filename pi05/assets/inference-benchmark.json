@@ -1,0 +1,44 @@
+{
+  "hardware": "r7000p RTX 5070 Laptop 8 GB",
+  "checkpoint_step": 5000,
+  "inference_steps": 10,
+  "chunk_size": 50,
+  "rtc_execution_horizon": 10,
+  "stage_timing": {
+    "step": 5000,
+    "scope": "Action denoising and RTC only; excludes vision and language prefill",
+    "timing": "CUDA events",
+    "rows": [
+      {
+        "backend": "eager",
+        "mean_ms": 113.01599782307943,
+        "saved_ms": 0.0,
+        "reduction_percent": 0.0,
+        "iterations": 30,
+        "source": "eager_5000_action_profile.json"
+      },
+      {
+        "backend": "cuda-graph",
+        "mean_ms": 82.57583923339844,
+        "saved_ms": 30.44015858968099,
+        "reduction_percent": 26.934380243523968,
+        "iterations": 30,
+        "source": "graph_5000_profile.json"
+      },
+      {
+        "backend": "cuda-graph-simplified",
+        "mean_ms": 57.95530548095703,
+        "saved_ms": 55.0606923421224,
+        "reduction_percent": 48.719379028371726,
+        "iterations": 30,
+        "source": "simplified_5000_v2.json"
+      }
+    ]
+  },
+  "full_rtc_mean_ms": {
+    "eager": 296.2483662001129,
+    "cuda_graph": 274.90974416723475,
+    "cuda_graph_simplified": 250.47491610021098
+  },
+  "full_rtc_scope": "Recorded real observations, full RTC inference including preprocessing, transfers and postprocessing"
+}

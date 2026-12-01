@@ -1,0 +1,4 @@
+backend,mean_ms,reduction_percent,iterations,scope
+eager,113.01599782307943,0.0,30,Action denoising and RTC only; excludes vision and language prefill
+cuda-graph,82.57583923339844,26.934380243523968,30,Action denoising and RTC only; excludes vision and language prefill
+cuda-graph-simplified,57.95530548095703,48.719379028371726,30,Action denoising and RTC only; excludes vision and language prefill

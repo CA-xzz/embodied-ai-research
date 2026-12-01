@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="504pt" height="332pt" viewBox="0 0 504 332" font-family="'TeX Gyre Heros', 'Helvetica Neue', Arial, 'Source Han Sans CN', 'PingFang SC', 'Hiragino Sans GB', sans-serif" font-size="7.5" data-spec="smolvla-method-framework" data-spec-version="1" role="img" aria-labelledby="title desc">
+<title id="title">SmolVLA-RL 完整方法框图</title><desc id="desc">SFT 初始化 SmolVLA，难度采样根据任务成功率分配环境交互。PPO 用轨迹更新策略，交互与候选执行结果用于训练结果价值模型。固定训练后的 PPO 策略生成四个候选，价值模型辅助选择并执行，新观测进入下一次决策。</desc>
+<defs><marker id="arrow" markerWidth="5" markerHeight="5" refX="4.4" refY="2.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L5 2.5 L0 5 Z" fill="#726878"/></marker><marker id="purple-arrow" markerWidth="5" markerHeight="5" refX="4.4" refY="2.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L5 2.5 L0 5 Z" fill="#68428a"/></marker></defs><rect width="504" height="332" fill="white"/>
+<g id="c:training" data-kind="container" data-role="boundary"><rect x="12" y="12" width="314" height="293" rx="4" fill="#fcfbfd" stroke="#ded7e4" stroke-width=".6"/><text x="24" y="35.4" font-size="9" font-weight="700" fill="#31263b">策略训练与价值学习</text></g>
+<g id="c:inference" data-kind="container" data-role="boundary"><rect x="346" y="12" width="146" height="293" rx="4" fill="#fcfbfd" stroke="#ded7e4" stroke-width=".6"/><text x="358" y="35.4" font-size="9" font-weight="700" fill="#31263b">执行阶段</text></g>
+<g id="e:initialize" data-kind="edge" data-from="sft" data-to="policy" data-edge-kind="data"><path d="M106 68 H136" fill="none" stroke="#726878" stroke-width=".75" marker-end="url(#arrow)"/></g>
+<g id="e:action" data-kind="edge" data-from="policy" data-to="environment" data-edge-kind="data"><path d="M178 84 V112" fill="none" stroke="#726878" stroke-width=".75" marker-end="url(#arrow)"/></g>
+<g id="e:task" data-kind="edge" data-from="sampler" data-to="environment" data-edge-kind="data"><path d="M106 130 H136" fill="none" stroke="#68428a" stroke-width=".75" marker-end="url(#purple-arrow)"/></g>
+<g id="e:trajectory" data-kind="edge" data-from="environment" data-to="ppo" data-edge-kind="data"><path d="M220 130 H250" fill="none" stroke="#726878" stroke-width=".75" marker-end="url(#arrow)"/></g>
+<g id="e:update" data-kind="edge" data-from="ppo" data-to="policy" data-edge-kind="feedback"><path d="M282 112 V68 H220" fill="none" stroke="#726878" stroke-width=".75" marker-end="url(#arrow)"/></g>
+<g id="e:success-feedback" data-kind="edge" data-from="environment" data-to="sampler" data-edge-kind="feedback"><path d="M163 148 C163 174 65 174 65 148" fill="none" stroke="#726878" stroke-width=".75" marker-end="url(#arrow)"/></g>
+<g id="e:collect" data-kind="edge" data-from="environment" data-to="outcomes" data-edge-kind="data"><path d="M190 148 V183 H76 V192" fill="none" stroke="#726878" stroke-width=".75" marker-end="url(#arrow)"/></g>
+<g id="e:learn-value" data-kind="edge" data-from="outcomes" data-to="value-training" data-edge-kind="data"><path d="M128 211 H200" fill="none" stroke="#726878" stroke-width=".75" marker-end="url(#arrow)"/></g>
+<g id="e:early-stop" data-kind="edge" data-from="value-training" data-to="value-model" data-edge-kind="data"><path d="M257 230 V259" fill="none" stroke="#726878" stroke-width=".75" marker-end="url(#arrow)"/></g>
+<g id="e:checkpoint" data-kind="edge" data-from="ppo" data-to="candidates" data-edge-kind="data"><path d="M314 130 H336 V78.5 H358" fill="none" stroke="#726878" stroke-width=".75" marker-end="url(#arrow)"/></g>
+<g id="e:score-model" data-kind="edge" data-from="value-model" data-to="scoring" data-edge-kind="dependency"><path d="M314 274 H336 V157.5 H358" fill="none" stroke="#68428a" stroke-width=".75" stroke-dasharray="3 2" marker-end="url(#purple-arrow)"/></g>
+<g id="e:candidate-scores" data-kind="edge" data-from="candidates" data-to="scoring" data-edge-kind="data"><path d="M418 97 V139" fill="none" stroke="#726878" stroke-width=".75" marker-end="url(#arrow)"/></g>
+<g id="e:choose" data-kind="edge" data-from="scoring" data-to="selection" data-edge-kind="data"><path d="M418 176 V212" fill="none" stroke="#726878" stroke-width=".75" marker-end="url(#arrow)"/></g>
+<g id="e:execute" data-kind="edge" data-from="selection" data-to="execution" data-edge-kind="data"><path d="M418 249 V270" fill="none" stroke="#726878" stroke-width=".75" marker-end="url(#arrow)"/></g>
+<g id="e:observation-feedback" data-kind="edge" data-from="execution" data-to="candidates" data-edge-kind="feedback"><path d="M478 285 C492 285 492 78.5 478 78.5" fill="none" stroke="#726878" stroke-width=".75" marker-end="url(#arrow)"/></g>
+<g id="n:sft" data-kind="node" data-role="existing" data-parent="training"><rect x="24" y="52" width="82" height="32" rx="3" fill="#f1eff3" stroke="#a49aa9" stroke-width=".6"/><text x="65.0" y="70.6" text-anchor="middle" font-weight="700" fill="#31263b">SFT 初始化权重</text>
+</g>
+<g id="n:policy" data-kind="node" data-role="existing" data-parent="training"><rect x="136" y="52" width="84" height="32" rx="3" fill="#f1eff3" stroke="#a49aa9" stroke-width=".6"/><text x="178.0" y="65.2" text-anchor="middle" font-weight="700" fill="#31263b">SmolVLA 策略</text>
+<text x="178.0" y="77.2" text-anchor="middle" font-size="6.5" fill="#726878">图像、指令与机器人状态</text>
+</g>
+<g id="n:sampler" data-kind="node" data-role="novel" data-parent="training"><rect x="24" y="112" width="82" height="36" rx="3" fill="#eee7f5" stroke="#a78aba" stroke-width=".6"/><text x="65.0" y="127.2" text-anchor="middle" font-weight="700" fill="#31263b">难度感知采样</text>
+<text x="65.0" y="139.2" text-anchor="middle" font-size="6.5" fill="#726878">近期成功率决定任务概率</text>
+</g>
+<g id="n:environment" data-kind="node" data-role="external" data-parent="training"><rect x="136" y="112" width="84" height="36" rx="3" fill="#f1eff3" stroke="#a49aa9" stroke-width=".6"/><text x="178.0" y="127.2" text-anchor="middle" font-weight="700" fill="#31263b">LIBERO 环境交互</text>
+<text x="178.0" y="139.2" text-anchor="middle" font-size="6.5" fill="#726878">完整轨迹、奖励与成败</text>
+</g>
+<g id="n:ppo" data-kind="node" data-role="existing" data-parent="training"><rect x="250" y="112" width="64" height="36" rx="3" fill="#f1eff3" stroke="#a49aa9" stroke-width=".6"/><text x="282.0" y="127.2" text-anchor="middle" font-weight="700" fill="#31263b">PPO 更新</text>
+<text x="282.0" y="139.2" text-anchor="middle" font-size="6.5" fill="#726878">策略与状态价值</text>
+</g>
+<g id="n:outcomes" data-kind="node" data-role="existing" data-parent="training"><rect x="24" y="192" width="104" height="38" rx="3" fill="#f1eff3" stroke="#a49aa9" stroke-width=".6"/><text x="76.0" y="208.2" text-anchor="middle" font-weight="700" fill="#31263b">交互与候选执行结果</text>
+<text x="76.0" y="220.2" text-anchor="middle" font-size="6.5" fill="#726878">状态、动作、回合成败</text>
+</g>
+<g id="n:value-training" data-kind="node" data-role="novel" data-parent="training"><rect x="200" y="192" width="114" height="38" rx="3" fill="#eee7f5" stroke="#a78aba" stroke-width=".6"/><text x="257.0" y="208.2" text-anchor="middle" font-weight="700" fill="#31263b">结果价值网络训练</text>
+<text x="257.0" y="220.2" text-anchor="middle" font-size="6.5" fill="#726878">结果监督与候选排序</text>
+</g>
+<g id="n:value-model" data-kind="node" data-role="novel" data-parent="training"><rect x="200" y="259" width="114" height="30" rx="3" fill="#eee7f5" stroke="#a78aba" stroke-width=".6"/><text x="257.0" y="276.6" text-anchor="middle" font-weight="700" fill="#31263b">训练后的结果价值模型</text>
+</g>
+<g id="n:candidates" data-kind="node" data-role="existing" data-parent="inference"><rect x="358" y="60" width="120" height="37" rx="3" fill="#f1eff3" stroke="#a49aa9" stroke-width=".6"/><text x="418.0" y="75.7" text-anchor="middle" font-weight="700" fill="#31263b">固定 PPO 策略</text>
+<text x="418.0" y="87.7" text-anchor="middle" font-size="6.5" fill="#726878">生成 K=4 个动作候选</text>
+</g>
+<g id="n:scoring" data-kind="node" data-role="novel" data-parent="inference"><rect x="358" y="139" width="120" height="37" rx="3" fill="#eee7f5" stroke="#a78aba" stroke-width=".6"/><text x="418.0" y="154.7" text-anchor="middle" font-weight="700" fill="#31263b">价值引导评分</text>
+<text x="418.0" y="166.7" text-anchor="middle" font-size="6.5" fill="#726878">比较状态与候选动作</text>
+</g>
+<g id="n:selection" data-kind="node" data-role="novel" data-parent="inference"><rect x="358" y="212" width="120" height="37" rx="3" fill="#eee7f5" stroke="#a78aba" stroke-width=".6"/><text x="418.0" y="227.7" text-anchor="middle" font-weight="700" fill="#31263b">选择动作</text>
+<text x="418.0" y="239.7" text-anchor="middle" font-size="6.5" fill="#726878">单任务可保留 PPO 原动作</text>
+</g>
+<g id="n:execution" data-kind="node" data-role="external" data-parent="inference"><rect x="358" y="270" width="120" height="30" rx="3" fill="#f1eff3" stroke="#a49aa9" stroke-width=".6"/><text x="418.0" y="287.6" text-anchor="middle" font-weight="700" fill="#31263b">执行与获取新观测</text>
+</g>
+<g id="a:actions" data-kind="annotation"><text x="190" y="101" font-size="6.5" text-anchor="middle" fill="#726878">动作</text></g>
+<g id="a:trajectories" data-kind="annotation"><text x="232" y="123" font-size="6.5" text-anchor="middle" fill="#726878">轨迹</text></g>
+<g id="a:updated" data-kind="annotation"><text x="292" y="93" font-size="6.5" text-anchor="middle" fill="#726878">更新</text></g>
+<g id="a:feedback" data-kind="annotation"><text x="112" y="175" font-size="6.5" text-anchor="middle" fill="#726878">任务成败反馈</text></g>
+<g id="a:value_data" data-kind="annotation"><text x="164" y="204" font-size="6.5" text-anchor="middle" fill="#726878">结果数据</text></g>
+<g id="a:best_model" data-kind="annotation"><text x="278" y="247" font-size="6.5" text-anchor="middle" fill="#726878">早停选模</text></g>
+<g id="a:observations" data-kind="annotation"><text x="418" y="50" font-size="6.5" text-anchor="middle" fill="#726878">当前观测＋任务指令</text></g>
+<g id="a:candidate_label" data-kind="annotation"><text x="440" y="122" font-size="6.5" text-anchor="middle" fill="#726878">动作候选</text></g>
+<g id="a:score_label" data-kind="annotation"><text x="436" y="197" font-size="6.5" text-anchor="middle" fill="#726878">评分</text></g>
+<g id="a:new_observation" data-kind="annotation"><text x="496" y="195" transform="rotate(-90 496 195)" font-size="6.5" text-anchor="middle" fill="#726878">新观测反馈</text></g>
+<g id="legend" data-kind="legend" font-size="6.5" fill="#726878"><rect x="20" y="318" width="8" height="6" fill="#eee7f5" stroke="#a78aba" stroke-width=".6"/><text x="32" y="324">采样与价值规划</text><rect x="132" y="318" width="8" height="6" fill="#f1eff3" stroke="#a49aa9" stroke-width=".6"/><text x="144" y="324">基础模块</text><path d="M228 321 H244" fill="none" stroke="#726878" stroke-width=".75" marker-end="url(#arrow)"/><text x="250" y="324">交互、训练与反馈</text><path d="M370 321 H386" fill="none" stroke="#68428a" stroke-width=".75" stroke-dasharray="3 2" marker-end="url(#purple-arrow)"/><text x="392" y="324">模型用于评分</text></g><g id="lint-overlay" pointer-events="none" font-family="Arimo, Arial, sans-serif">
+<rect x="357.50" y="26.98" width="37.00" height="10.00" fill="#ff8c00" fill-opacity="0.12" stroke="#ff8c00" stroke-width="0.6" stroke-dasharray="1.5 1"/>
+<text x="358.00" y="26.48" font-size="3.5" fill="#ff8c00">1 title.centre</text>
+</g>
+</svg>
