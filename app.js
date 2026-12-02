@@ -30,7 +30,7 @@ videos.forEach(video => {
     if (figure.querySelector('.video-error')) return;
     const note = document.createElement('p');
     note.className = 'video-error';
-    note.textContent = '视频暂时无法加载，可使用下方链接下载观看。';
+    note.textContent = '视频暂时无法播放，请刷新页面后重试。';
     figure.querySelector('figcaption').prepend(note);
   });
 });

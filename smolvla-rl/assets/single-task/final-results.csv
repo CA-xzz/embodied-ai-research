@@ -1,5 +1,0 @@
-task,sft_successes,ppo_successes,planning_k4_successes,episodes_per_method
-6,18,22,24,50
-0,19,24,27,50
-4,24,30,32,50
-total,61,76,83,150
