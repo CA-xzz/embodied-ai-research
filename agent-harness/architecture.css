@@ -1,0 +1,71 @@
+.harness-architecture{border:1px solid #d9d0e4;border-radius:18px;background:#fff;overflow:hidden}
+.harness-architecture .arch-top{flex-wrap:wrap;padding:12px;font-size:13px}
+.harness-diagram-scroll{overflow-x:auto;scrollbar-width:thin}
+.harness-diagram{position:relative;display:grid;grid-template-columns:minmax(230px,.85fr) minmax(460px,1.65fr);gap:24px 56px;min-width:900px;max-width:1080px;margin:auto;padding:20px 24px 18px 50px;isolation:isolate}
+.harness-connections{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1;overflow:visible}
+.harness-connections path[data-edge]{fill:none;stroke:#857495;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+.harness-connections path[data-kind="main"]{stroke:var(--purple);stroke-width:2}
+.harness-connections path[data-kind="support"],.harness-connections path[data-kind="feedback"]{stroke-dasharray:6 6}
+.harness-connections path[data-kind="feedback"]{stroke:var(--purple)}
+.harness-module{min-width:0;margin:0;border:1.5px solid #c7bad7;border-radius:8px;padding:10px 15px;background:#faf8fd;color:var(--ink);line-height:1.7;text-align:left}
+button.harness-module{width:100%;align-self:center;transition:background .18s,border-color .18s}
+button.harness-module:hover{border-color:var(--purple);background:#f0eaf7}
+.harness-module h3,.harness-module>strong{display:block;font-size:18px;font-weight:650;line-height:1.3;letter-spacing:-.3px}
+.harness-module p{margin-top:4px;font-size:12px;color:var(--muted);line-height:1.6}
+.harness-module>small{display:block;font-size:11px;color:var(--muted);margin-bottom:2px}
+.harness-module>span{display:block;font-size:12px;line-height:1.5;margin-top:3px;color:var(--muted)}
+.harness-module>code{display:block;margin-top:5px;padding-top:5px;border-top:1px solid #ded5e8;font:12px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--purple)}
+.harness-context{grid-column:1/-1;justify-self:center;width:78%;background:#faf9fc;border-color:#bfb5cc}
+.harness-context-heading{display:flex;justify-content:space-between;gap:20px;align-items:center}
+.harness-context-heading span{font-size:13px;color:var(--muted)}
+.harness-context-fields{display:grid;grid-template-columns:1.05fr 1.05fr 1fr;gap:18px;margin-top:10px}
+.harness-context-fields code{font:12px/1.7 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--purple)}
+.harness-context-fields p{font-size:12px;margin-top:3px}
+.harness-context-return{border-top:1px solid var(--line);margin-top:9px;padding-top:6px;font-size:12px;color:var(--purple)}
+.harness-registry{grid-column:1;grid-row:2;background:#f1f8f5;border-color:#7daba0}
+.harness-planner{grid-column:2;grid-row:2}
+.harness-runtime{grid-column:2;grid-row:3}
+.harness-planner,.harness-runtime{text-align:center}
+.harness-planner,.harness-runtime{display:grid;grid-template-columns:1.3fr 1fr;gap:5px 14px;align-items:center}
+.harness-planner>strong,.harness-runtime>strong{grid-column:1;grid-row:1}
+.harness-planner>small,.harness-runtime>span:first-of-type{grid-column:2;grid-row:1;margin:0}
+.harness-planner>span,.harness-runtime>span:last-of-type{grid-column:1;grid-row:2;margin:0}
+.harness-planner>code,.harness-runtime>code{grid-column:2;grid-row:2;border:0;padding:0;margin:0}
+.harness-registry,.harness-hooks{padding-block:8px}
+.harness-registry>span,.harness-hooks>span{margin-top:2px}
+.harness-registry>code,.harness-hooks>code{border:0;padding:0;margin-top:3px}
+button.harness-module.selected{background:var(--purple);border-color:var(--purple);color:#fff}
+button.harness-module.selected>small,button.harness-module.selected>span{color:#f2ebf8}
+button.harness-module.selected>code{color:#fff;border-color:#9279ae}
+.harness-hooks{grid-column:1;grid-row:4;background:#fff8f0;border-color:#cf9c6e}
+.harness-hooks>code{color:#926344;border-color:#ead3bd}
+.harness-skills{grid-column:2;grid-row:4;background:#f6faf8;border-color:#7daba0;padding:0}
+.harness-skills>h3{padding:10px 15px;border-bottom:1px solid #d4e3dd;color:#315f57}
+.harness-skill-columns{display:grid;grid-template-columns:1fr 1fr}
+.harness-skill-columns>div{padding:11px 14px;min-width:0}
+.harness-skill-columns>div+div{border-left:1px solid #d4e3dd}
+.harness-skill-label{display:block;font-size:12px;color:var(--muted)}
+.harness-skill-columns h4{font-size:14px;font-weight:600;line-height:1.4;margin:4px 0 8px}
+.harness-skill-columns p{font-size:12px;line-height:1.6;margin:6px 0 0}
+.harness-skill-columns p>code{display:inline-block;font:12px/1.7 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--purple);background:#eee8f5;border-radius:4px;padding:2px 6px}
+.harness-skill-columns p>span{display:inline;margin-left:5px}
+.harness-skill-columns .other-skills{font-size:12px;color:#84728f;overflow-wrap:anywhere}
+.harness-skill-columns .vla-model{display:flex;align-items:baseline;flex-wrap:wrap;gap:3px 9px;font-size:14px;line-height:1.5;margin:7px 0;padding:5px 8px}
+.harness-skill-columns .vla-model span{display:inline;font-size:12px;margin:0}
+.harness-result{grid-column:1/-1;justify-self:end;width:82%;background:#f9f8fb;border-color:#bfb5cc}
+.harness-result{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:center}
+.harness-result p{margin:0}
+.harness-result-code{grid-column:1/-1}
+.harness-result h3{font-size:17px}
+.harness-result p{font-size:12px}
+.harness-result p strong{color:var(--ink);font-weight:600;margin-right:12px}
+.harness-result-code{border-top:1px solid var(--line);padding-top:5px;margin-top:5px;font:12px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--purple);overflow-wrap:anywhere}
+.harness-diagram-legend{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:10px 22px;padding:0 24px 14px;font-size:12px;color:var(--muted)}
+.harness-diagram-legend span{display:inline-flex;align-items:center;gap:8px}
+.harness-diagram-legend i{width:24px;border-top:2px solid var(--purple)}
+.harness-diagram-legend i.dashed{border-top:2px dashed #857495}
+.harness-scroll-hint{display:none;font-size:13px;color:var(--muted);padding:14px 20px 0}
+.harness-architecture .arch-detail{min-height:106px;padding:16px 24px}
+.harness-architecture .arch-detail p{font-size:14px}
+@media(max-width:1000px){.harness-scroll-hint{display:block}.harness-context{width:82%}.harness-context-fields{gap:16px}}
+@media(max-width:560px){.harness-architecture .arch-top{gap:8px 25px;padding:14px}.harness-diagram-legend{justify-content:flex-start;padding:0 18px 20px}.harness-architecture .arch-detail{padding:18px;min-height:180px}.harness-architecture .detail-hint{display:none}.harness-architecture .arch-detail p{font-size:14px}}

@@ -14,7 +14,9 @@
 <meta content="https://ca-xzz.github.io/embodied-ai-research/assets/agent-harness-illustration.png" property="og:image"/>
 <link href="../assets/favicon.svg" rel="icon" type="image/svg+xml"/>
 <link href="../style.css" rel="stylesheet"/>
-<script defer="" src="../app.js"></script>
+<script defer="" src="../app.js?v=harness-architecture"></script>
+<link rel="stylesheet" href="architecture.css"/>
+<script defer src="architecture.js"></script>
 <link href="../projects.css" rel="stylesheet"/><script defer="" src="../projects.js"></script><link rel="canonical" href="https://ca-xzz.github.io/embodied-ai-research/agent-harness/"></head>
 <body class="harness-project">
 <a class="skip-link" href="#main">跳至正文</a>
@@ -45,26 +47,36 @@
 <section class="section-wrap content-section" id="architecture">
 <div class="section-heading"><div><p class="eyebrow">SYSTEM ARCHITECTURE</p><h2>以代码连接规划、动作与状态反馈</h2></div><p>VLM 负责生成任务策略。<br/>Harness 组织执行，VLA 提供动作。</p></div>
 <p class="section-lead">构建 Code-as-Policy Planner，利用 VLM 根据语言指令、场景观测及历史执行反馈动态生成 Python Policy，通过条件判断、循环控制与 Skill 调用实现多阶段任务规划。</p>
-<div class="architecture technical-architecture">
+<div class="harness-architecture">
 <div class="arch-top"><span>语言指令</span><span>三视角 RGB</span><span>机器人与场景状态</span></div>
-<div class="arch-body">
-<div class="context-node"><span class="node-kicker">任务级状态</span><h3>Task Context</h3><div class="context-fields"><code>observation</code><p>物体、关节、接触<br/>命名条件 predicates</p><code>recent_history</code><p>近期技能执行记录<br/>失败原因与状态变化</p><code>policies / replans</code><p>已生成策略与重规划次数</p></div><div class="context-return">每次技能调用后更新</div></div>
-<div class="arch-flow">
-<div class="flow-row">
-<button aria-pressed="true" class="arch-node selected" data-stage="planner" type="button"><small>Code-as-Policy</small><strong>VLM Planner</strong><span>图像 + 上下文 + 技能 schema</span><code>Python policy</code></button>
-<span aria-hidden="true" class="flow-arrow">→</span>
-<button aria-pressed="false" class="arch-node" data-stage="runtime" type="button"><small>Execution Runtime</small><strong>受限 Python 执行</strong><span>AST 语法检查 / 调用白名单</span><code>if · for · while · call</code></button>
-<span aria-hidden="true" class="flow-arrow">→</span>
-<button aria-pressed="false" class="arch-node" data-stage="registry" type="button"><small>Skill Registry</small><strong>技能注册与分发</strong><span>参数绑定 / 异常捕获 / 计时</span><code>SkillResult</code></button>
+<p class="harness-scroll-hint">左右滑动查看完整架构</p>
+<div class="harness-diagram-scroll" role="region" aria-label="Agent Harness 架构：上下文驱动规划与执行，技能注册和生命周期钩子参与调用，执行结果反馈到上下文" tabindex="0">
+<div class="harness-diagram" data-harness-diagram>
+<svg class="harness-connections" aria-hidden="true" focusable="false"><defs><marker id="harness-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L8 4 L0 8 Z" fill="#857495"/></marker><marker id="harness-main-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L8 4 L0 8 Z" fill="#69508e"/></marker></defs>
+<path data-edge="context-planner" data-kind="main" marker-end="url(#harness-main-arrow)"/>
+<path data-edge="registry-planner" data-kind="main" marker-end="url(#harness-main-arrow)"/>
+<path data-edge="registry-runtime" data-kind="support" marker-end="url(#harness-arrow)"/>
+<path data-edge="planner-runtime" data-kind="main" marker-end="url(#harness-main-arrow)"/>
+<path data-edge="runtime-skills" data-kind="main" marker-end="url(#harness-main-arrow)"/>
+<path data-edge="runtime-hooks" data-kind="support" marker-end="url(#harness-arrow)"/>
+<path data-edge="skills-result" data-kind="main" marker-end="url(#harness-main-arrow)"/>
+<path data-edge="result-context" data-kind="feedback" marker-end="url(#harness-main-arrow)"/>
+</svg>
+<div class="harness-module harness-context" data-module="context">
+<div class="harness-context-heading"><h3>Task Context</h3><span>任务级状态 · 每次技能调用后更新</span></div>
+<div class="harness-context-fields"><div><code>observation</code><p>物体、关节、接触<br/>命名条件 predicates</p></div><div><code>recent_history</code><p>近期技能执行记录<br/>失败原因与状态变化</p></div><div><code>policies / replans</code><p>已生成策略与重规划次数</p></div></div>
 </div>
-<div class="skills-branch technical-skills">
-<div><span class="branch-label">几何与控制技能</span><h4>统一 Skill API · 几何控制</h4><p><code>move()</code><span>路径规划与笛卡尔跟踪</span></p><p><code>grasp()</code><span>碰撞筛选、接触与稳定抬升</span></p><p><code>place()</code><span>支撑面定位、释放与放置检查</span></p><p class="other-skills">press · open · close · wait_until</p></div>
-<div><span class="branch-label">VLA Skill</span><h4>SmolVLA 学习型技能</h4><p class="vla-input">3 路 RGB + 16 维状态 + task_label</p><div class="vla-model">SmolVLA <span>50 步动作块 / 12 维动作</span></div><p class="vla-check">逐步执行动作，检查 <code>until</code><br/>达到条件或用完 <code>max_steps</code> 后返回</p></div>
-</div>
-<div class="environment-node"><strong>RoboCasa365</strong><span>env.step(action) · 物理状态 · predicates</span></div>
-<div class="feedback-line"><span aria-hidden="true">↶</span> ok / message / data / steps / elapsed_seconds 写回 Context</div>
-</div>
-</div>
+<button type="button" class="harness-module harness-registry" data-module="registry" data-stage="registry" aria-pressed="false"><strong>Skill Registry</strong><span>技能注册与分发</span><span>参数绑定 / 异常捕获 / 计时</span><code>SkillResult</code></button>
+<button type="button" class="harness-module harness-planner selected" data-module="planner" data-stage="planner" aria-pressed="true"><small>Code-as-Policy</small><strong>VLM Planner</strong><span>图像 + 上下文 + 技能 schema</span><code>Python policy</code></button>
+<button type="button" class="harness-module harness-runtime" data-module="runtime" data-stage="runtime" aria-pressed="false"><strong>Execution Runtime</strong><span>受限 Python 执行</span><span>AST 语法检查 / 调用白名单</span><code>if · for · while · call</code></button>
+<button type="button" class="harness-module harness-hooks" data-module="hooks" data-stage="hooks" aria-pressed="false"><strong>Lifecycle Hooks</strong><span>执行预算管理</span><span>异常捕获与结果校验</span><code>任务恢复 / 闭环重规划</code></button>
+<div class="harness-module harness-skills" data-module="skills"><h3>Robot Skills</h3><div class="harness-skill-columns">
+<div><span class="harness-skill-label">几何与控制技能</span><h4>统一 Skill API · 几何控制</h4><p><code>move()</code><span>路径规划与笛卡尔跟踪</span></p><p><code>grasp()</code><span>碰撞筛选、接触与稳定抬升</span></p><p><code>place()</code><span>支撑面定位、释放与放置检查</span></p><p class="other-skills">press · open · close · wait_until</p></div>
+<div><span class="harness-skill-label">VLA Skill</span><h4>SmolVLA 学习型技能</h4><p>3 路 RGB + 16 维状态 + task_label</p><div class="vla-model">SmolVLA <span>50 步动作块 / 12 维动作</span></div><p>逐步执行动作，检查 <code>until</code><br/>达到条件或用完 <code>max_steps</code> 后返回</p></div>
+</div></div>
+<div class="harness-module harness-result" data-module="result"><h3>执行结果与最新环境观测</h3><p><strong>RoboCasa365</strong>env.step(action) · 物理状态 · predicates</p><div class="harness-result-code">ok / message / data / steps / elapsed_seconds 写回 Context</div></div>
+</div></div>
+<div class="harness-diagram-legend" aria-label="连线图例"><span><i aria-hidden="true"></i>规划与执行流程</span><span><i class="dashed" aria-hidden="true"></i>接口、钩子与状态反馈</span></div>
 <div aria-live="polite" class="arch-detail"><span class="detail-label">实现细节</span><div><h3 id="stage-title">VLM Planner · 生成可执行策略</h3><p id="stage-description">规划器根据语言指令、场景观测、历史执行反馈及 Skill API 动态生成 Python Policy，通过条件判断、循环与技能调用组织长程操作。</p></div><span class="detail-hint">点击模块查看</span></div>
 </div>
 <div class="mechanism-grid">
