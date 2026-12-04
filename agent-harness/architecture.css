@@ -73,3 +73,179 @@
 .harness-module-notes p{font-size:16px;line-height:1.9;color:#6c5b7b}
 .harness-module-notes .mechanism-spec{margin-top:10px}
 @media(max-width:760px){.harness-module-notes{grid-template-columns:1fr;gap:24px}.harness-module-notes h3{font-size:17px}}
+
+.harness-project .hero::before { right: 0; }
+
+@media (min-width: 821px) {
+  .harness-project .hero { padding-block: 48px 32px; }
+}
+
+.harness-project .hero-description {
+  max-width: 56ch;
+  font-size: 1.0625rem;
+  line-height: 1.85;
+}
+
+.harness-project .hero-description + .hero-description {
+  margin-top: 12px;
+}
+
+.harness-project .metrics {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.harness-project .metrics > div:last-child {
+  border: 0;
+}
+
+.harness-work {
+  padding-top: 30px;
+  padding-bottom: 26px;
+}
+
+.harness-work h2,
+.harness-method > h3,
+.result-note h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.harness-work ul {
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.harness-work li {
+  display: grid;
+  grid-template-columns: 5.5em 1fr;
+  gap: 6px;
+  margin-top: 6px;
+  color: var(--muted);
+}
+
+.harness-work strong {
+  font-weight: 600;
+  color: var(--purple);
+}
+
+.harness-method.content-section {
+  border-top: 1px solid var(--line);
+}
+
+.harness-method > h3 {
+  margin: 28px 0 9px;
+}
+
+.harness-method > p,
+.example-outcome {
+  max-width: 96ch;
+  color: var(--muted);
+  line-height: 1.9;
+}
+
+.harness-method > p + p {
+  margin-top: 8px;
+}
+
+.harness-method .report-scroll,
+.harness-project .harness-method + .table-scroll {
+  margin: 16px 0;
+}
+
+.harness-project .harness-method .report-table {
+  min-width: 0;
+  width: 100%;
+}
+
+.harness-method .report-table th,
+.harness-method .report-table td {
+  white-space: normal;
+  text-align: left;
+}
+
+.harness-method .report-table th[scope="row"] {
+  width: 32%;
+}
+
+.harness-method code {
+  overflow-wrap: anywhere;
+}
+
+.harness-project .policy-snippet {
+  margin-top: 16px;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.policy-snippet pre,
+.full-policy pre {
+  margin: 0;
+  padding: 16px 20px;
+  overflow-x: auto;
+  font: .875rem/1.8 ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.policy-snippet pre code,
+.full-policy pre code {
+  font: inherit;
+}
+
+.full-policy {
+  margin-top: 8px;
+  color: var(--purple);
+}
+
+.full-policy summary {
+  width: fit-content;
+  padding: 4px 0;
+  cursor: pointer;
+}
+
+.full-policy pre {
+  max-height: 30rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #f6f3f9;
+  color: var(--ink);
+}
+
+.example-outcome {
+  margin-top: 16px;
+}
+
+.harness-project .result-note h3 {
+  flex: 0 0 auto;
+  color: var(--purple);
+}
+
+@media (max-width: 820px) {
+  .harness-project .metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .harness-project .metrics > div:nth-child(2) {
+    border: 0;
+  }
+
+  .harness-project .metrics > div:nth-child(3) {
+    border-right: 1px solid var(--line);
+  }
+}
+
+@media (max-width: 560px) {
+  .harness-work li {
+    display: block;
+    margin-top: 10px;
+  }
+
+  .harness-work strong {
+    margin-right: .65em;
+  }
+
+  .harness-project .harness-method .report-table th,
+  .harness-project .harness-method .report-table td {
+    padding: 10px;
+  }
+}

@@ -3,7 +3,7 @@
   const root = document.querySelector('[data-single-task]');
   if (!root) return;
   const data = JSON.parse(document.getElementById('single-task-data').textContent);
-  const methodNames = {comparison: '三种方法并排对比', sft: 'SFT', ppo: 'PPO', 'ppo-value': 'PPO＋价值引导规划（K=4）'};
+  const methodNames = {comparison: '三种方法并排对比', sft: 'SFT', ppo: 'PPO', 'ppo-value': 'PPO＋价值引导（K=4）'};
 
   root.querySelectorAll('[data-task-video]').forEach(card => {
     const task = data.tasks.find(item => String(item.task_id) === card.dataset.taskVideo);

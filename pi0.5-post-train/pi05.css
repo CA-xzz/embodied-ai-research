@@ -5,3 +5,67 @@
 
 /* Compact captions after removing redundant helper copy. */
 .pi05-project .project-subbar-inner{justify-content:flex-end}.pi-video figcaption{justify-content:flex-end}.pi-portrait-video figcaption{display:flex}.pi-video figcaption>div{margin-top:0}.pi-demo-heading h3{margin-bottom:0}
+
+.pi-hero-work {
+  list-style: none;
+  padding: 0;
+  margin: 18px 0 0;
+  display: grid;
+  gap: 7px;
+  font-size: 1rem;
+  color: var(--muted);
+}
+.pi-hero-work b {
+  margin-right: .75em;
+  font-weight: 600;
+  color: var(--deep);
+}
+.pi-section-heading div > p,
+.pi-benchmark-layout > .pi-work-list > p {
+  max-width: 58em;
+  color: var(--muted);
+  margin-top: .75rem;
+}
+.pi-subsections { margin-top: 2.25rem; }
+.pi-training-grid > *, .pi-data-layout > * { min-width: 0; }
+.pi05-project .report-scroll { margin-top: 1rem; }
+.pi05-project .report-table {
+  min-width: 0;
+  white-space: normal;
+}
+.pi05-project .report-table th, .pi05-project .report-table td {
+  text-align: left;
+  padding: .62rem .75rem;
+  line-height: 1.65;
+}
+.pi05-project .report-table td:first-child { width: 30%; }
+.pi-sft .report-table td { vertical-align: top; }
+.pi-normalization p + p,
+.pi-param-definitions + p { margin-top: .75rem; }
+.pi-flow-caption { color: var(--muted); font-size: .9375rem; margin-top: .75rem; }
+.pi-optimizations {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px 36px;
+}
+.pi-optimizations article:first-child { grid-column: 1 / -1; }
+.pi-benchmark-layout { margin-top: 1.35rem; align-items: start; }
+.pi-benchmark-layout > .pi-work-list > p { margin: 0 0 1.25rem; }
+.pi-rtc-intro { margin: 1rem 0 2rem; }
+@media (max-width: 600px) {
+  .pi-optimizations { grid-template-columns: minmax(0, 1fr); }
+  .pi05-project .report-table th, .pi05-project .report-table td { padding: .6rem; }
+  .pi-subsections { margin-top: 1.75rem; }
+}
+
+.pi05-project .pi-hero {
+  column-gap: clamp(28px, 4vw, 56px);
+  row-gap: 2rem;
+  padding-block: clamp(32px, 3vw, 44px) 0;
+}
+.pi-hero .pi-metrics { grid-column: 1 / -1; }
+.pi-hero-panel { min-width: 0; }
+.pi-hero-panel .pi-tech { margin-top: 1rem; }
+@media (max-width: 850px) {
+  .pi-hero .pi-metrics { grid-row: 2; }
+}

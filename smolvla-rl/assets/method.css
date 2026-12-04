@@ -103,3 +103,79 @@
 @media(max-width:1100px){.mt-detail-grid{gap:34px}.mt-planning-flow{grid-template-columns:repeat(2,minmax(0,1fr))}.mt-system{padding:23px}.mt-system-row{grid-template-columns:80px 1fr;gap:17px}.mt-data-bridge,.mt-feedback{margin-left:97px}.mt-data-bridge{grid-template-columns:1fr;gap:7px}}
 @media(max-width:860px){.mt-detail-grid{grid-template-columns:1fr;gap:32px}.mt-foundation{grid-template-columns:1fr;gap:7px}.mt-map{gap:24px}.mt-map h2{font-size:23px}.mt-value-note{grid-template-columns:1fr;gap:12px}.mt-system-row{grid-template-columns:1fr;gap:13px}.mt-data-bridge,.mt-feedback{margin-left:0}.mt-system-nodes{gap:16px}.mt-system-nodes>div:not(:last-child):after{right:-17px;width:16px}.mt-evidence-grid{grid-template-columns:1fr}.mt-evidence-results{flex:initial}}
 @media(max-width:640px){.mt-section-nav{gap:8px}.mt-section-nav a{padding:8px 12px}.mt-foundation{padding-left:17px}.mt-foundation h2{font-size:21px}.mt-map{grid-template-columns:1fr;gap:29px;margin-top:32px}.mt-map h2{font-size:24px}.mt-steps li{padding-left:38px}.mt-steps h3{font-size:20px}.mt-details .formula{font-size:14px;padding-left:9px;padding-right:9px}.mt-page .sampling-demo{padding:21px 17px}.mt-page .sampling-head h3{font-size:19px}.mt-page .sampling-presets button{padding:7px 8px}.mt-planning-flow{grid-template-columns:1fr;gap:15px}.mt-planning-flow>div{padding:20px}.mt-planning-flow h3{font-size:21px;margin-top:8px}.mt-value-note{margin-bottom:32px}.mt-subtitle{font-size:23px}.mt-planning-demo{padding:23px 16px;border-radius:14px}.mt-demo-head h3{font-size:22px}.mt-candidate-head,.mt-candidate{grid-template-columns:1fr 1.25fr 30px;gap:6px}.mt-candidate{padding:12px 10px}.mt-candidate-head{padding-left:10px;padding-right:10px}.mt-system{padding:21px 18px}.mt-system-nodes{grid-template-columns:1fr;gap:17px}.mt-system-nodes>div:not(:last-child):after{height:16px;width:1px;top:auto;bottom:-18px;left:50%;right:auto}.mt-data-bridge{margin-bottom:24px}.mt-evidence-grid article{padding:23px 20px}.mt-evidence-grid h3{font-size:22px}.mt-evidence-results dd{font-size:24px}.mt-system-nodes strong{font-size:20px}}
+
+/* Technical report sections within the existing SmolVLA theme. */
+.smolvla-project .sm-body-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 26px 44px;
+  margin: 30px 0;
+}
+.sm-body-grid > div {
+  border-top: 1px solid var(--line);
+  padding-top: 19px;
+}
+.sm-block, .sm-sampling-grid, .sm-choice-grid {
+  margin-top: 32px;
+}
+.sm-body-grid h3, .sm-block > h3, .sm-choice-grid > div > h3,
+.sm-sampling-grid > div > h3 {
+  font-size: 1.35rem;
+  line-height: 1.5;
+  margin: 0 0 10px;
+}
+.sm-body-grid p, .sm-block > p, .sm-sampling-grid > div:first-child p,
+.sm-choice-grid > div:first-child p {
+  max-width: 90ch;
+  line-height: 1.9;
+}
+.sm-sampling-grid p + p, .sm-choice-grid p + p { margin-top: 12px; }
+.mt-steps h4, .mt-planning-flow h4, .mt-demo-head h4, .st-metric-figure h4 {
+  font-size: 1.125rem;
+  line-height: 1.5;
+  margin: 0 0 7px;
+}
+.mt-planning-flow { margin-top: 20px; }
+.mt-planning-flow h4 { margin-top: 8px; }
+.mt-steps { margin-top: 17px; }
+.mt-framework-heading h3 { font-size: 1.25rem; }
+.sm-caption { margin: 16px 0; line-height: 1.85; }
+.smolvla-project .sm-formula { line-height: 1.8; margin: 16px 0; }
+.ov-route-stage + .ov-route-stage { border-top: 1px solid var(--line); }
+.ov-route .ov-stage-title { font-size: 1.15rem; color: var(--purple); margin: 0; }
+.ov-route .ov-route-inference .ov-stage-title { color: var(--orange); }
+.ov-route-stage p { font-size: 1rem; }
+.smolvla-project .ov-context { font-size: 1.1rem; }
+.smolvla-project .sm-hero-metrics { margin: 36px 0 0; }
+.smolvla-project .sm-hero-metrics dd { font-variant-numeric: tabular-nums; }
+.smolvla-project .joint-layout, .smolvla-project .st-results-grid { margin-top: 24px; }
+.sm-task-name { display: block; color: var(--muted); font-weight: normal; }
+.smolvla-project .st-table th:first-child { width: 30%; }
+.smolvla-project .st-training-legend { margin-top: 24px; }
+.smolvla-project .report-scroll { margin-top: 18px; }
+.smolvla-project .report-table td, .smolvla-project .report-table th { line-height: 1.7; }
+.smolvla-project .ablation { padding: 16px 0; }
+.smolvla-project .ablation h4 { font-size: 1.05rem; margin: 0; }
+.smolvla-project .ablation .gain { margin: 12px 0 0; }
+.smolvla-project .sm-block .ablation-grid { margin: 18px 0 6px; }
+.smolvla-project .st-video-list { margin-top: 24px; }
+@media (max-width: 960px) {
+  .smolvla-project .st-total-chart { display: block; }
+}
+@media (max-width: 640px) {
+  .smolvla-project .sm-body-grid { grid-template-columns: minmax(0, 1fr); gap: 19px; }
+  .smolvla-project .ov-context { font-size: 1rem; }
+  .smolvla-project .sm-hero-metrics dd { font-size: clamp(1rem, 4.3vw, 1.25rem); }
+  .smolvla-project .sm-hero-metrics > div { padding: 14px 10px; }
+  .smolvla-project .sm-hero-metrics dt { font-size: .875rem; }
+  .smolvla-project .st-table-wrap { overflow-x: auto; }
+  .smolvla-project .st-table { min-width: 460px; }
+  .smolvla-project .report-table { min-width: min(440px, 93vw); }
+  .smolvla-project #planning .report-table { min-width: 580px; }
+  .smolvla-project .ablation .gain { margin: 0; }
+}
+
+.sm-sampling-plot { overflow-x: auto; }
+.sm-sampling-plot .sampling-bars,
+.sm-sampling-plot .sampling-labels { min-width: 320px; }
+.sm-sampling-plot .sampling-column .prob { visibility: visible; }

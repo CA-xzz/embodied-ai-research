@@ -34,3 +34,44 @@ html{scroll-padding-top:145px}
 
 /* Three-project navigation. */
 @media(max-width:760px){.project-bar{flex-direction:column;align-items:stretch;gap:10px;padding:12px 0}.research-brand{align-self:flex-start}.project-switch{width:100%}.project-switch a{min-width:0;flex:1;font-size:14px;padding:8px 7px}.project-subtitle{display:none}.project-subbar-inner{display:block}.section-nav{justify-content:flex-start;overflow-x:auto;gap:22px}.section-nav a{flex-shrink:0;font-size:14px}.project-bar,.project-subbar-inner{width:calc(100% - 36px)}html{scroll-padding-top:175px}}
+
+.section-nav {
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+.section-nav a { flex: none; }
+.report-scroll {
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: white;
+}
+.report-table {
+  width: 100%;
+  min-width: 0;
+  border-collapse: collapse;
+  font-size: 1rem;
+  line-height: 1.65;
+  white-space: normal;
+}
+.report-table :is(th, td) {
+  padding: .7rem 1rem;
+  text-align: start;
+  vertical-align: top;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+}
+.report-table thead th {
+  background: #f6f3f9;
+  color: var(--deep);
+  font-weight: 600;
+  font-size: .9375rem;
+}
+.report-table tbody tr:last-child > * { border-bottom: 0; }
+@media (max-width: 560px) {
+  .report-table :is(th, td) { padding: .65rem .75rem; }
+}
