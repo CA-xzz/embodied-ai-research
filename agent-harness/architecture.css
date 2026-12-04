@@ -66,9 +66,10 @@
 @media(max-width:1000px){.harness-scroll-hint{display:block}.harness-context{width:82%}.harness-context-fields{gap:16px}}
 @media(max-width:560px){.harness-architecture .arch-top{gap:8px 25px;padding:14px}.harness-diagram-legend{justify-content:flex-start;padding:0 18px 20px}}
 
-.harness-module-notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 36px;margin-top:24px;padding:26px 28px;border:1px solid var(--line);border-radius:12px;background:#f6f2fa}
+.harness-module-notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 36px;margin-top:28px}
 .harness-module-notes article{min-width:0}
+.harness-module-notes article:last-child{grid-column:1/-1}
 .harness-module-notes h3{font-size:18px;font-weight:600;line-height:1.5;margin:0 0 9px}
 .harness-module-notes p{font-size:16px;line-height:1.9;color:#6c5b7b}
 .harness-module-notes .mechanism-spec{margin-top:10px}
-@media(max-width:760px){.harness-module-notes{grid-template-columns:1fr;padding:20px;gap:24px}.harness-module-notes h3{font-size:17px}}
+@media(max-width:760px){.harness-module-notes{grid-template-columns:1fr;gap:24px}.harness-module-notes h3{font-size:17px}}
