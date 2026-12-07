@@ -8,8 +8,8 @@
 <meta property="og:title" content="π0.5 真机 VLA 微调与实时推理优化">
 <meta property="og:description" content="160 条真机示范，RTC 对比实验成功率由 50% 提升至 90%；动作生成与 RTC 平均耗时由 113.0 ms 降至 58.0 ms，实现 1.95 倍加速。">
 <meta property="og:type" content="website"><meta property="og:url" content="https://ca-xzz.github.io/embodied-ai-research/pi0.5-post-train/">
-<meta property="og:image" content="https://ca-xzz.github.io/embodied-ai-research/pi0.5-post-train/assets/capture-interface.png">
-<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="../projects.css"><link rel="stylesheet" href="pi05.css">
+<meta property="og:image" content="https://ca-xzz.github.io/embodied-ai-research/pi0.5-post-train/assets/hero-task.jpg?v=graded-8s">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="../projects.css"><link rel="stylesheet" href="pi05.css?v=full-frame">
 <script defer src="../projects.js"></script><script defer src="pi05.js"></script>
 <link rel="canonical" href="https://ca-xzz.github.io/embodied-ai-research/pi0.5-post-train/"></head>
 <body class="pi05-project">
@@ -32,7 +32,7 @@
 <div class="hero-actions"><a class="button primary" href="#rtc">观看真机对比</a><a class="button secondary" href="#data">查看数据采集</a></div>
 </div>
 <div class="pi-hero-panel">
-<figure class="pi-hero-visual"><div class="pi-visual-heading"><span>PIPER · 真机执行</span><a href="#long-task">观看完整视频</a></div><div class="pi-scene"><img src="assets/hero-task.jpg" alt="Piper 机械臂在真实桌面上抓取物体，场景包含杯碗、收纳篮、香蕉和黄色方块" width="1180" height="1818" fetchpriority="high"><div class="pi-scene-notes"><div><span>观测</span><strong>双相机 RGB</strong><p>固定视角与腕部视角</p></div><div><span>策略</span><strong>π0.5 + RTC</strong></div><div><span>执行</span><strong>本地闭环</strong><p>RTX 5070 Laptop GPU</p></div></div></div></figure>
+<figure class="pi-hero-visual"><div class="pi-visual-heading"><span>PIPER · 真机执行</span><a href="#long-task">观看完整视频</a></div><div class="pi-scene"><img src="assets/hero-task.jpg?v=graded-8s" alt="Piper 机械臂的夹爪位于圆盘旁，左侧是香蕉，上方是碗和收纳篮" width="960" height="1480" fetchpriority="high"><div class="pi-scene-notes"><div><span>观测</span><strong>双相机 RGB</strong><p>固定视角与腕部视角</p></div><div><span>策略</span><strong>π0.5 + RTC</strong></div><div><span>执行</span><strong>本地闭环</strong><p>RTX 5070 Laptop GPU</p></div></div></div></figure>
 <ul class="pi-tech" aria-label="技术栈"><li>π0.5</li><li>LeRobot</li><li>PyTorch</li><li>LoRA</li><li>RTC</li><li>CUDA Graph</li><li>Piper</li></ul>
 </div>
 <div class="pi-metrics" aria-label="项目成果"><div><strong>160<span>条</span></strong><p>真机示范轨迹</p><small>短任务 60 · 长任务 100</small></div><div><strong>90<span>%</span></strong><p>RTC 对比成功率</p><small>普通 Chunk 为 50%</small></div><div><strong>58.0<span>ms</span></strong><p>动作生成与 RTC 平均耗时</p><small>优化前 113.0 ms</small></div><div><strong>1.95<span>×</span></strong><p>动作生成阶段加速</p><small>平均耗时降低 48.7%</small></div></div>
@@ -184,7 +184,7 @@
 <section class="section-wrap pi-section" id="long-task">
 <header class="pi-section-heading"><div><h2>真机任务演示</h2><p>π0.5 根据任务指令、双相机图像和机器人状态控制 Piper，RTC 在执行中更新动作段。</p></div></header>
 <div class="pi-long-layout">
-<figure class="pi-video pi-portrait-video"><video controlslist="nodownload" controls muted playsinline preload="none" poster="assets/long-task.jpg" aria-label="Piper 机械臂连续完成多物体抓取与放置的长任务演示" width="960" height="1480"><source src="assets/long-task.mp4" type="video/mp4">浏览器暂不支持视频播放，请更换浏览器后重试。</video><figcaption><div><button type="button" data-fullscreen>全屏观看</button></div></figcaption></figure>
+<figure class="pi-video pi-portrait-video"><video controlslist="nodownload" controls muted playsinline preload="none" poster="assets/long-task.jpg?v=graded-1s" aria-label="Piper 机械臂连续完成多物体抓取与放置的长任务演示" width="960" height="1480"><source src="assets/long-task.mp4?v=graded" type="video/mp4">浏览器暂不支持视频播放，请更换浏览器后重试。</video><figcaption><div><button type="button" data-fullscreen>全屏观看</button></div></figcaption></figure>
 <div class="pi-long-copy"><h3>多物体连续操作</h3><p>机械臂连续抓取和放置多个物体。每次放置后，策略根据更新的桌面场景生成下一段动作。</p></div>
 </div></section>
 </main>
