@@ -17,8 +17,8 @@
         row.querySelector('[data-candidate-selection]').textContent = index === selected ? '执行' : '';
       });
       demo.querySelector('.mt-choice').textContent = retain
-        ? '其他候选均未达到替换条件，本次保留 PPO 原动作。'
-        : '候选 3 达到替换条件，本次选择候选 3。';
+        ? '保留 PPO 原动作。'
+        : '执行候选 3。';
     });
   });
 })();

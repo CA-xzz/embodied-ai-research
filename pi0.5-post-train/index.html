@@ -23,29 +23,29 @@
 <section class="pi-hero section-wrap" id="top">
 <div class="pi-hero-copy">
 <h1>π0.5 真机 VLA 微调<span class="pi-title-tail">与实时推理优化</span></h1>
-<p class="pi-intro">基于 Piper 机械臂搭建 VLA 真机训练与部署流程，完成 LeRobot 硬件适配、遥操作数据采集、π0.5 模型微调及本地闭环推理。针对真机执行中的动作段切换停顿和推理延迟问题，引入 RTC 并优化 GPU 推理计算，在短任务和多阶段连续操作任务中进行验证。</p>
+<p class="pi-intro">在 Piper 机械臂上微调并部署 π0.5。针对动作段切换时的停顿和推理延迟，用 RTC 衔接动作段，并优化 GPU 上的动作生成。</p>
 <ul class="pi-hero-work" aria-label="主要工作">
-<li><b>真机数据与微调</b>采集 160 条双相机遥操作示范，完成数据处理和模型训练。</li>
-<li><b>实时控制</b>通过 RTC 异步生成动作段，并引导相邻动作段衔接。</li>
-<li><b>推理优化</b>通过 CUDA Graph 及计算优化降低动作生成与 RTC 的计算耗时。</li>
+<li><b>真机数据与微调</b>用双相机遥操作示范微调 π0.5。</li>
+<li><b>实时控制</b>异步生成下一段动作，用旧段剩余动作引导衔接。</li>
+<li><b>推理优化</b>重放 CUDA Graph，合并投影并预计算时间条件。</li>
 </ul>
 <div class="hero-actions"><a class="button primary" href="#rtc">观看真机对比</a><a class="button secondary" href="#data">查看数据采集</a></div>
 </div>
 <div class="pi-hero-panel">
-<figure class="pi-hero-visual"><div class="pi-visual-heading"><span>PIPER · 真机执行</span><a href="#long-task">观看完整视频</a></div><div class="pi-scene"><img src="assets/hero-task.jpg" alt="Piper 机械臂在真实桌面上抓取物体，场景包含杯碗、收纳篮、香蕉和黄色方块" width="1180" height="1818" fetchpriority="high"><div class="pi-scene-notes"><div><span>观测</span><strong>双相机 RGB</strong><p>固定视角与腕部视角</p></div><div><span>策略</span><strong>π0.5 + RTC</strong><p>动作生成与异步衔接</p></div><div><span>执行</span><strong>本地闭环</strong><p>RTX 5070 Laptop GPU</p></div></div></div></figure>
+<figure class="pi-hero-visual"><div class="pi-visual-heading"><span>PIPER · 真机执行</span><a href="#long-task">观看完整视频</a></div><div class="pi-scene"><img src="assets/hero-task.jpg" alt="Piper 机械臂在真实桌面上抓取物体，场景包含杯碗、收纳篮、香蕉和黄色方块" width="1180" height="1818" fetchpriority="high"><div class="pi-scene-notes"><div><span>观测</span><strong>双相机 RGB</strong><p>固定视角与腕部视角</p></div><div><span>策略</span><strong>π0.5 + RTC</strong></div><div><span>执行</span><strong>本地闭环</strong><p>RTX 5070 Laptop GPU</p></div></div></div></figure>
 <ul class="pi-tech" aria-label="技术栈"><li>π0.5</li><li>LeRobot</li><li>PyTorch</li><li>LoRA</li><li>RTC</li><li>CUDA Graph</li><li>Piper</li></ul>
 </div>
-<div class="pi-metrics" aria-label="项目成果"><div><strong>160<span>条</span></strong><p>真机示范轨迹</p><small>短任务 60 · 长任务 100</small></div><div><strong>90<span>%</span></strong><p>RTC 对比成功率</p><small>普通 Chunk 50% · RTC 90%</small></div><div><strong>58.0<span>ms</span></strong><p>动作生成与 RTC 平均耗时</p><small>优化前 113.0 ms</small></div><div><strong>1.95<span>×</span></strong><p>动作生成阶段加速</p><small>平均耗时降低 48.7%</small></div></div>
+<div class="pi-metrics" aria-label="项目成果"><div><strong>160<span>条</span></strong><p>真机示范轨迹</p><small>短任务 60 · 长任务 100</small></div><div><strong>90<span>%</span></strong><p>RTC 对比成功率</p><small>普通 Chunk 为 50%</small></div><div><strong>58.0<span>ms</span></strong><p>动作生成与 RTC 平均耗时</p><small>优化前 113.0 ms</small></div><div><strong>1.95<span>×</span></strong><p>动作生成阶段加速</p><small>平均耗时降低 48.7%</small></div></div>
 </section>
 
 <section class="section-wrap pi-section" id="data">
-<header class="pi-section-heading"><div><h2>真机数据采集与预处理</h2><p>数据采集使用 Piper 机械臂、固定相机、腕部相机与 Xbox 手柄。基于 LeRobot 完成硬件接口适配，将遥操作指令转换为关节空间控制命令，并同步记录机器人执行过程中的观测和动作。</p></div></header>
+<header class="pi-section-heading"><div><h2>真机数据采集与预处理</h2><p>通过 LeRobot 接入 Piper，用 Xbox 手柄控制机械臂，同步记录双相机图像、关节状态和动作。</p></div></header>
 <div class="pi-data-layout">
 <figure class="pi-capture"><a href="assets/capture-interface.png" data-lightbox aria-label="放大查看 Piper 本地数据采集界面"><img src="assets/capture-interface.png" alt="Piper 本地数据采集界面：外部相机和腕部相机同步显示夹取杯子的画面，任务为把杯子夹起并放在篮子里" width="1385" height="1136" loading="lazy"></a><figcaption><span>双相机数据采集界面</span><button type="button" data-open-image>放大查看</button></figcaption></figure>
 <div class="pi-work-list">
 <article>
 <h3>遥操作与数据记录</h3>
-<p>采用关节空间遥操作，动作以 Absolute Joint Action 的形式保存，即各关节的绝对目标位置。双相机分别提供场景全局视角和末端操作视角，机器人状态与动作按采集时序对应记录，为模型学习观测与动作之间的关系提供训练数据。</p><div class="report-scroll"><table class="report-table" aria-label="遥操作数据记录">
+<p>固定相机记录桌面全景，腕部相机记录末端操作。每帧保存机器人状态和对应的绝对关节目标（Absolute Joint Action）。</p><div class="report-scroll"><table class="report-table" aria-label="遥操作数据记录">
 <thead><tr><th scope="col">数据类型</th><th scope="col">记录内容</th></tr></thead>
 <tbody>
 <tr><td>视觉观测</td><td>固定相机 RGB、腕部相机 RGB</td></tr>
@@ -60,18 +60,18 @@
 <div class="pi-training-grid pi-subsections">
 <article>
 <h3>Episode 管理与数据质量检查</h3>
-<p>采集系统支持轨迹录制、机械臂回位、成功确认、数据保存和轨迹回放。一条 Episode 对应一次完整任务执行。通过回放检查观测和动作的对应关系，保存前检查动作和时间戳，训练数据预处理再检查物理限位以及 NaN、Inf 等无效数据。</p>
+<p>每次任务录为一条 Episode，完成后回位、确认并保存。保存前检查动作和时间戳，通过回放核对图像与动作是否对齐。</p>
 </article>
 <article>
 <h3>数据集构建</h3>
-<p>共采集 160 条真机示范，包括 60 条单次抓取放置任务和 100 条多物体连续操作任务。两类数据分别覆盖基础操作能力和连续任务中的观测变化、技能衔接及多次抓取放置过程。</p><div class="pi-dataset"><div><strong>160 条真机示范</strong></div><div class="pi-dataset-bar" role="img" aria-label="短任务 60 条，占 37.5%；长任务 100 条，占 62.5%"><span></span><span></span></div><div class="pi-dataset-labels"><span><i class="short"></i>短任务 <b>60 条</b></span><span><i class="long"></i>长任务 <b>100 条</b></span></div></div>
+<p>短任务记录一次抓取放置。长任务连续操作多个物体，保留物体移动后的新观测和相邻操作之间的动作。</p><div class="pi-dataset"><div><strong>160 条真机示范</strong></div><div class="pi-dataset-bar" role="img" aria-label="短任务 60 条，占 37.5%；长任务 100 条，占 62.5%"><span></span><span></span></div><div class="pi-dataset-labels"><span><i class="short"></i>短任务 <b>60 条</b></span><span><i class="long"></i>长任务 <b>100 条</b></span></div></div>
 </article>
 </div>
 <div class="pi-normalization">
 <div>
 <h3>全局分位数统计与数据归一化</h3>
-<p>π0.5 训练需要对机器人状态和动作进行归一化。不同关节的活动范围和分布存在差异，统一使用训练集的归一化统计可以控制各维输入输出的数值尺度。</p>
-<p>针对多个 Episode 合并时分位数统计可能产生的偏差，对有效训练帧中的每个 State 和 Action 维度重新计算全局 q01 与 q99。各维使用对应的分位数进行 Quantile Normalization。统计参数随模型检查点保存，部署时复用同一套参数，并在动作输出后进行反归一化。</p>
+<p>各关节的活动范围不同。为避免逐条轨迹估计分位数带来的偏差，统计时合并所有有效训练帧。</p>
+<p>对状态和动作的每一维，用全局 q01、q99 做分位数归一化。部署时加载检查点中的统计量，将预测动作还原为关节目标。</p>
 </div>
 <div class="pi-normalization-flow">
 <div><strong>过滤异常帧与动作窗口</strong><span>检查物理限位、NaN 与 Inf，排除跨越异常帧的动作窗口</span></div>
@@ -81,11 +81,11 @@
 </section>
 
 <section class="pi-tinted" id="deployment"><div class="section-wrap pi-section">
-<header class="pi-section-heading"><div><h2>π0.5 模型微调与闭环部署</h2><p>使用预训练 π0.5 作为基础模型，将自采示范转换为训练所需的观测、语言指令、机器人状态和动作序列。通过监督微调适配 Piper 的动作空间、相机视角和任务数据分布。</p></div></header>
+<header class="pi-section-heading"><div><h2>π0.5 模型微调与闭环部署</h2><p>用双相机图像、任务指令、机器人状态和示范动作做监督微调，使预训练 π0.5 适配 Piper。</p></div></header>
 <div class="pi-training-grid pi-sft">
 <article>
 <h3>分模块微调</h3>
-<p>训练采用视觉编码器冻结、语言骨干 LoRA 微调及 Action Expert 全量微调的配置。视觉编码器保留已有的图像特征提取能力。语言骨干通过 LoRA 适配当前任务。Action Expert 学习当前机械臂的连续关节动作序列。</p><div class="report-scroll"><table class="report-table" aria-label="分模块微调配置">
+<div class="report-scroll"><table class="report-table" aria-label="分模块微调配置">
 <thead><tr><th scope="col">模型模块</th><th scope="col">训练方式</th><th scope="col">作用</th></tr></thead>
 <tbody>
 <tr><td>Vision Encoder</td><td>冻结</td><td>提取双相机图像特征</td></tr>
@@ -95,17 +95,17 @@
 </article>
 <article>
 <h3>Flow Matching 动作学习</h3>
-<p>训练目标采用 Flow Matching。训练时将示范动作序列与噪声构造为不同噪声程度的中间动作，并学习条件速度场。推理时从噪声出发，经过多步积分生成连续 Action Chunk。动作生成以相机观测、语言指令和机器人状态为条件。</p>
+<p>训练时将示范动作与噪声混合，在图像、指令和机器人状态的条件下学习速度场。推理时从噪声出发，沿速度场积分生成一段连续动作。</p>
 </article>
 </div>
 <div class="pi-work-list pi-subsections">
 <article>
 <h3>本地闭环部署</h3>
-<p>将微调后的模型部署在 RTX 5070 Laptop GPU 上，接入 Piper 的控制接口。每次推理读取最新双相机图像、机器人状态和任务指令，生成一段关节动作。执行端按控制频率逐步下发关节目标，再根据更新后的观测生成后续动作段。</p>
+<p>策略在 RTX 5070 Laptop GPU 上运行。每次推理读取最新观测并生成动作段，控制端按控制频率逐步下发关节目标。</p>
 </article>
 </div>
 <figure><div class="pi-control-flow" aria-label="本地控制流程"><div><strong>视觉采集</strong><span>固定视角 + 腕部 RGB</span></div><div><strong>状态编码</strong><span>关节、夹爪与语言指令</span></div><div><strong>模型推理</strong><span>π0.5 微调策略</span></div><div><strong>Action Chunk</strong><span>连续动作目标</span></div><div><strong>机械臂执行</strong><span>Piper 控制接口</span></div></div>
-<figcaption class="pi-flow-caption">模型按动作段生成动作，控制端按步执行并持续获取观测。</figcaption>
+
 </figure>
 </div></section>
 
@@ -114,26 +114,26 @@
 <div class="pi-work-list">
 <article>
 <h3>普通 Action Chunk 推理的问题</h3>
-<p>π0.5 每次生成一段连续动作。同步执行方式通常在当前动作段执行完后请求下一次推理，模型计算期间可能产生控制停顿。下一次推理使用更新后的观测和新的初始噪声生成动作，相邻动作段的交界处还可能出现位置或速度变化。</p>
+<p>同步推理要等当前动作段执行完才生成下一段，机械臂可能在等待时停顿。新观测和新的初始噪声也可能使交界处的位置或速度突变。</p>
 </article>
 <article>
 <h3>异步动作生成</h3>
-<p>RTC 在当前动作段尚未执行完时启动下一轮推理。推理线程与动作执行过程并行运行，机器人继续执行已有动作，新动作段生成后进入后续动作执行流程，以减少等待模型输出的时间。</p>
+<p>控制端继续执行队列中的动作，同时启动下一轮推理。新动作段提前就绪，缩短段间等待。</p>
 </article>
 <article>
 <h3>前缀引导</h3>
-<p>新动作段生成时，取出旧动作段尚未执行的归一化动作作为参考。在每个去噪步，根据预测动作与参考前缀的加权偏差修正速度场，引导新动作段的开头与旧段衔接。新段返回时，控制端按请求时的动作索引和已过去的时间跳过相应步数，从当前时刻对应的动作继续执行。</p>
+<p>旧段中尚未执行的归一化动作作为参考前缀。每个去噪步按预测动作与前缀的加权偏差修正速度场。新段返回时，根据请求时的动作索引和已过时间，跳过已执行的步数。</p>
 </article>
 <article><h3>参数调整</h3>
 <div class="pi-param-definitions">
-<div><code>refiner</code><p>重规划触发时的剩余动作步数阈值。队列剩余步数降至阈值时，开始下一轮推理。阈值决定可用于计算的时间。</p></div>
-<div><code>blend</code><p>新动作段参与前缀引导的步数。引导长度影响新旧动作段的衔接，也影响新动作对当前观测的响应。</p></div>
+<div><code>refiner</code><p>剩余动作步数降至该阈值时，启动下一轮推理。</p></div>
+<div><code>blend</code><p>新动作段开头接受旧段引导的步数。</p></div>
 </div>
-<p>触发时机需要结合实际模型推理耗时及机械臂控制频率。前缀引导长度需要兼顾动作连续性和对当前环境变化的响应能力。通过实际执行对比选择合适的参数。</p>
+<p>根据推理耗时和控制频率选触发阈值。引导过短时衔接约束较弱，过长则会推迟对新观测的响应。</p>
 </article>
 <article><h3>真机对比结果</h3>
 <div class="pi-rtc-intro">
-<p>在当前 RTC 对比任务中，成功率提高 40 个百分点。以下视频分别展示普通同步推理与 RTC 的执行差异，以及不同触发阈值和前缀引导长度下的执行表现。</p>
+<p>同一对比任务中，RTC 成功率提高了 40 个百分点。</p>
 <div class="pi-success"><span>RTC 对比实验成功率</span><div><strong>50<small>%</small></strong><span class="pi-success-change">提升至</span><strong>90<small>%</small></strong></div><p><span>普通 Chunk 推理</span><span>RTC 实时推理</span></p></div>
 </div></article>
 </div>
@@ -146,46 +146,46 @@
 </section>
 
 <section class="pi-tinted" id="acceleration"><div class="section-wrap pi-section">
-<header class="pi-section-heading"><div><h2>推理计算优化</h2><p>RTC 可以减少执行端等待推理的时间，但模型仍需在有限时间内生成新的动作段。π0.5 的 Flow Matching 动作生成包含多个去噪步，每步重复运行 Action Expert。优化重点是减少重复的 GPU 调度开销和可合并、可提前计算的算子。</p></div></header>
+<header class="pi-section-heading"><div><h2>推理计算优化</h2><p>每个去噪步都要运行动作专家。以下五项优化减少重复的 GPU 调度和算子计算，缩短新动作段的生成时间。</p></div></header>
 <div class="pi-optimizations">
 <article>
 <h3>CUDA Graph</h3>
-<p>动作生成包含重复运行、形状稳定的 GPU 计算。预热后分别捕获带前缀引导和无前缀引导的计算图，涵盖视觉编码、语言预填充和动作去噪。后续推理更新输入缓冲区并重放对应计算图，减少 CPU 调度和 Kernel Launch 开销。</p>
+<p>预热后，分别捕获有、无前缀引导的固定形状计算图，覆盖视觉编码、语言预填充和动作去噪。推理时更新输入并重放计算图，减少 CPU 调度和 GPU 核函数启动。</p>
 </article>
 <article>
 <h3>RMSNorm 缩放折叠</h3>
-<p>将 RMSNorm 的静态缩放吸收到后续线性投影的权重中，含 LoRA 的投影同步调整其输入权重。推理时仍根据当前输入计算均方根归一化，随去噪时间变化的缩放单独处理。</p>
+<p>把静态缩放并入后续线性层权重，同步调整 LoRA 输入权重。依赖当前输入的归一化和随去噪时间变化的缩放仍单独计算。</p>
 </article>
 <article>
 <h3>QKV 投影合并</h3>
-<p>语言骨干、动作专家和视觉编码器的注意力层均对同一输入计算 Q、K、V。将三个投影的基础权重按输出维度拼接，一次矩阵计算后再拆分 Q、K、V，LoRA 分支保留低秩残差。</p>
+<p>在语言骨干、动作专家和视觉编码器中，按输出维度拼接 Q、K、V 的基础权重。一次矩阵乘法得到三组投影，再拆分输出，保留 LoRA 残差。</p>
 </article>
 <article>
 <h3>时间条件预计算</h3>
-<p>去噪步数与时间调度固定时，提前计算每一步的时间嵌入及动作专家归一化层所需的条件投影。推理时按当前去噪步直接复用，减少循环内的重复运算。</p>
+<p>固定去噪步数和时间调度后，提前计算各步的时间嵌入和动作专家归一化层的条件投影，在去噪循环中按步复用。</p>
 </article>
 <article>
 <h3>RoPE 融合</h3>
-<p>固定频率的位置编码预先缓存各位置的正弦和余弦值。用一次 Triton 算子调用同时对 Q 与 K 执行旋转，减少独立算子调用与中间数据读写。</p>
+<p>预先缓存固定频率下各位置的正弦和余弦值。用一个 Triton 算子同时旋转 Q 和 K，减少中间数据读写。</p>
 </article>
 </div>
 <div class="pi-work-list pi-subsections">
 <article>
 <h3>推理延迟测试</h3>
-<p>在相同模型检查点、输入和推理设置下，对比 Eager、CUDA Graph 与进一步计算优化的耗时。分阶段测试用于区分计算图复用的收益和其余计算优化的综合收益。</p>
+<p>三组使用相同的检查点和输入，比较动作生成与 RTC 阶段的平均耗时。</p>
 </article>
 </div>
 <figure class="pi-subsections">
 <div class="pi-benchmark"><div class="pi-benchmark-title"><h3>动作生成与 RTC 平均耗时</h3></div><div class="pi-bar-row"><div><strong>Eager</strong><span>113.0 <small>ms</small></span></div><div class="pi-bar-track"><span style="--bar:100%"></span></div></div><div class="pi-bar-row"><div><strong>CUDA Graph</strong><span>82.6 <small>ms</small></span></div><div class="pi-bar-track"><span style="--bar:73.07%"></span></div></div><div class="pi-bar-row optimized"><div><strong>CUDA Graph + 计算优化</strong><span>58.0 <small>ms</small></span></div><div class="pi-bar-track"><span style="--bar:51.28%"></span></div></div><div class="pi-benchmark-gain"><div><strong>48.7%</strong><span>耗时降低</span></div><div><strong>1.95×</strong><span>阶段加速</span></div><div><strong>55.1 ms</strong><span>每次平均减少</span></div></div></div>
-<figcaption class="pi-flow-caption">采用 CUDA Graph 后，阶段耗时由 113.0 ms 降至 82.6 ms。加入其余计算优化后降至 58.0 ms。整体阶段耗时降低 48.7%，加速 1.95 倍。</figcaption>
+
 </figure>
 </div></section>
 
 <section class="section-wrap pi-section" id="long-task">
-<header class="pi-section-heading"><div><h2>真机任务演示</h2><p>使用微调后的 π0.5 在真实桌面场景中执行连续抓取与放置任务。模型根据任务指令、双相机观测及机器人状态持续生成动作，执行过程中通过 RTC 更新和衔接动作段。</p></div></header>
+<header class="pi-section-heading"><div><h2>真机任务演示</h2><p>π0.5 根据任务指令、双相机图像和机器人状态控制 Piper，RTC 在执行中更新动作段。</p></div></header>
 <div class="pi-long-layout">
 <figure class="pi-video pi-portrait-video"><video controlslist="nodownload" controls muted playsinline preload="none" poster="assets/long-task.jpg" aria-label="Piper 机械臂连续完成多物体抓取与放置的长任务演示" width="960" height="1480"><source src="assets/long-task.mp4" type="video/mp4">浏览器暂不支持视频播放，请更换浏览器后重试。</video><figcaption><div><button type="button" data-fullscreen>全屏观看</button></div></figcaption></figure>
-<div class="pi-long-copy"><h3>多物体连续操作</h3><p>长任务由多个抓取、移动和放置阶段组成。每次物体移动后更新观测，后续动作根据当前场景状态生成。该演示展示同一个策略在完整任务中连续执行多个操作阶段的过程。</p></div>
+<div class="pi-long-copy"><h3>多物体连续操作</h3><p>机械臂连续抓取和放置多个物体。每次放置后，策略根据更新的桌面场景生成下一段动作。</p></div>
 </div></section>
 </main>
 <footer class="research-footer"><div><strong>π0.5 真机微调</strong><p>具身智能研究</p></div><a class="other-project" href="../smolvla-rl/">SmolVLA-RL 项目</a><a class="other-project" href="../agent-harness/">Agent Harness 项目</a><a class="back-top" href="#top">返回顶部</a></footer>

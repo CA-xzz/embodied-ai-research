@@ -48,7 +48,7 @@
         column.setAttribute('aria-label', `任务 ${i+1}，示例近期成功率 ${(success[i]*100).toFixed(0)}%，采样概率 ${percent.toFixed(1)}%`);
         column.title = column.getAttribute('aria-label');
       });
-      demo.querySelector('.sampler-live').textContent = key === 'balanced' ? '各任务表现相同时，采样概率均为 10.0%。' : key === 'difficult' ? '任务 3、6、9 的近期成功率较低，分配到更多采样机会。' : '各任务采样概率在 10% 附近分布。';
+      demo.querySelector('.sampler-live').textContent = key === 'balanced' ? '每个任务的采样概率均为 10.0%。' : key === 'difficult' ? '任务 3、6、9 的采样概率较高。' : '各任务采样概率在 10% 附近分布。';
     };
     demo.querySelectorAll('[data-sampling-preset]').forEach(button => button.addEventListener('click', () => paint(button.dataset.samplingPreset)));
     paint('difficult');

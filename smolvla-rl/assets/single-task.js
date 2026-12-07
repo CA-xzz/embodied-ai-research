@@ -22,7 +22,7 @@
       video.setAttribute('aria-label', `任务 ${task.task_id}：${task.name}，${methodNames[method]}执行示例`);
       video.load();
       stage.classList.toggle('is-solo', method !== 'comparison');
-      status.textContent = `${methodNames[method]} · 同一场景 · 原速回放`;
+      status.textContent = methodNames[method];
       buttons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
     }));
   });
