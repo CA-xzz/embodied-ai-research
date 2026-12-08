@@ -122,7 +122,7 @@
 </article>
 <article>
 <h3>前缀引导</h3>
-<p>通过 VJP 反向传播计算前缀引导梯度，修正 Flow Matching 去噪方向。</p>
+<p>将旧动作段中尚未执行的部分作为参考前缀。在去噪过程中，通过 VJP 反向传播计算引导梯度，修正 Flow Matching 去噪方向，使新旧动作段平滑衔接。</p>
 </article>
 <article><h3>参数调整</h3>
 <div class="pi-param-definitions">
