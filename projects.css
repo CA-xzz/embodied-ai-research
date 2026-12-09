@@ -42,6 +42,17 @@ html{scroll-padding-top:145px}
   scrollbar-width: thin;
 }
 .section-nav a { flex: none; }
+@media (max-width: 1000px) {
+  .project-switch a { min-width: 0; }
+  .project-switch a:first-child { white-space: normal; text-wrap: balance; word-break: keep-all; }
+}
+@media (max-width: 760px) {
+  .project-switch {
+    display: grid;
+    grid-template-columns: minmax(0, 1.7fr) repeat(2, minmax(0, 1fr));
+  }
+  .project-switch a { white-space: normal; text-wrap: balance; align-content: center; align-self: stretch; }
+}
 .report-scroll {
   min-width: 0;
   max-width: 100%;

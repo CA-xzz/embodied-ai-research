@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="310" viewBox="0 0 1000 310" role="img" aria-labelledby="title description" lang="zh-CN">
+  <title id="title">RECAP 强化学习后训练流程</title>
+  <desc id="description">上排从左向右依次为真机交互、经验数据集、奖励与 Return。下排从右向左依次为价值网络、优势估计、策略微调。最后得到更新后的 π0.5 策略。</desc>
+  <style>
+    text { font-family: Inter, "Noto Sans SC", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; text-anchor: middle; }
+    .heading { fill: #4e386d; font-size: 15px; font-weight: 600; }
+    .detail { fill: #726d7c; font-size: 12.5px; }
+    .node { fill: white; stroke: #d9cce5; stroke-width: 1; }
+    .connector { fill: none; stroke: #a98cbe; stroke-width: 1.35; stroke-linejoin: round; stroke-linecap: round; }
+    @media (max-width: 650px) {
+      .heading { font-size: 24px; }
+      .detail { font-size: 20px; }
+    }
+  </style>
+  <defs>
+    <rect id="step" class="node" width="292" height="76" rx="8"/>
+    <marker id="arrow" viewBox="0 0 10 12" refX="9" refY="6" markerWidth="10" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path class="connector" d="m3 1 5 5-5 5"/>
+    </marker>
+  </defs>
+  <rect width="1000" height="310" fill="white"/>
+
+  <g transform="translate(24 20)">
+    <use href="#step"/>
+    <text class="heading" x="146" y="32">真机交互</text>
+    <text class="detail" x="146" y="56">自主执行与人工纠正</text>
+  </g>
+  <g transform="translate(354 20)">
+    <use href="#step"/>
+    <text class="heading" x="146" y="32">经验数据集</text>
+    <text class="detail" x="146" y="56">示范与 Rollout</text>
+  </g>
+  <g transform="translate(684 20)">
+    <use href="#step"/>
+    <text class="heading" x="146" y="32">奖励与 Return</text>
+    <text class="detail" x="146" y="56">任务结果及步数</text>
+  </g>
+  <g transform="translate(684 128)">
+    <use href="#step"/>
+    <text class="heading" x="146" y="32">价值网络</text>
+    <text class="detail" x="146" y="56">回报分布预测</text>
+  </g>
+  <g transform="translate(354 128)">
+    <use href="#step"/>
+    <text class="heading" x="146" y="32">优势估计</text>
+    <text class="detail" x="146" y="56">N-step Advantage</text>
+  </g>
+  <g transform="translate(24 128)">
+    <use href="#step"/>
+    <text class="heading" x="146" y="32">策略微调</text>
+    <text class="detail" x="146" y="56">Advantage Conditioning</text>
+  </g>
+  <rect x="354" y="244" width="292" height="46" rx="8" fill="#f2eef7" stroke="#d9cce5"/>
+  <text class="heading" x="500" y="267" dominant-baseline="central">更新后的 π0.5 策略</text>
+
+  <g class="connector" marker-end="url(#arrow)">
+    <path d="M316 58 H354"/>
+    <path d="M646 58 H684"/>
+    <path d="M830 96 V128"/>
+    <path d="M684 166 H646"/>
+    <path d="M354 166 H316"/>
+    <path d="M170 204 V224 H500 V244"/>
+  </g>
+</svg>

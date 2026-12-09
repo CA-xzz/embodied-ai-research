@@ -10,11 +10,28 @@
     } catch { window.open(video.querySelector('source').src, '_blank', 'noopener'); }
   }));
   const dialog = document.querySelector('.pi-image-dialog');
-  const openImage = event => { if (!dialog?.showModal) return; event.preventDefault(); dialog.showModal(); };
-  document.querySelector('[data-lightbox]')?.addEventListener('click', openImage);
-  document.querySelector('[data-open-image]')?.addEventListener('click', event => {
-    if (dialog?.showModal) openImage(event);
-    else window.open('assets/capture-interface.png', '_blank', 'noopener');
+  document.querySelectorAll('[data-lightbox]').forEach(link => {
+    const figure = link.closest('figure');
+    const openImage = event => {
+      if (!dialog?.showModal) {
+        if (event.currentTarget !== link) window.location.assign(link.href);
+        return;
+      }
+      event.preventDefault();
+      const preview = link.querySelector('img');
+      const image = dialog.querySelector('img');
+      image.src = link.href;
+      image.alt = preview.alt;
+      image.width = preview.width;
+      image.height = preview.height;
+      dialog.querySelector('h2').textContent = figure.querySelector('figcaption span')?.textContent || figure.getAttribute('aria-label');
+      dialog.classList.toggle('pi-chart-dialog', link.hasAttribute('data-wide-image'));
+      dialog.showModal();
+      dialog.querySelector('.pi-dialog-image').scrollLeft = 0;
+      dialog.scrollTop = 0;
+    };
+    link.addEventListener('click', openImage);
+    figure.querySelector('[data-open-image]')?.addEventListener('click', openImage);
   });
   document.querySelector('[data-close-image]')?.addEventListener('click', () => dialog.close());
   dialog?.addEventListener('click', event => {

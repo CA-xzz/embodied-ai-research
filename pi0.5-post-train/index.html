@@ -3,39 +3,45 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#69508e">
-<title>π0.5 真机 VLA 微调与实时推理优化 · 具身智能研究</title>
-<meta name="description" content="π0.5 真机 VLA 微调与实时推理优化。完成 Piper 与 LeRobot 适配及真机示范采集；动作专家全量微调，语言骨干使用 LoRA，视觉编码器冻结；通过 RTC 与 CUDA Graph 等优化，实现本地闭环控制与推理加速。">
-<meta property="og:title" content="π0.5 真机 VLA 微调与实时推理优化">
-<meta property="og:description" content="RTC 对比实验成功率由 50% 提升至 90%；动作生成与 RTC 平均耗时由 113.0 ms 降至 58.0 ms，实现 1.95 倍加速。">
+<title>π0.5 真机 VLA 后训练与实时推理优化 · 具身智能研究</title>
+<meta name="description" content="π0.5 真机 VLA 后训练与实时推理优化。在 Piper 机械臂上采集双相机示范并微调 π0.5，用 RLinf 实现 RECAP 强化学习后训练，通过 RTC 衔接动作段并用 CUDA Graph 加速推理。">
+<meta property="og:title" content="π0.5 真机 VLA 后训练与实时推理优化">
+<meta property="og:description" content="用真机交互数据进行 RECAP 优势条件微调。RTC 对比实验成功率由 50% 提升至 90%，动作生成与 RTC 平均耗时由 113.0 ms 降至 58.0 ms。">
 <meta property="og:type" content="website"><meta property="og:url" content="https://ca-xzz.github.io/embodied-ai-research/pi0.5-post-train/">
 <meta property="og:image" content="https://ca-xzz.github.io/embodied-ai-research/pi0.5-post-train/assets/hero-task.jpg?v=graded-8s">
-<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="../projects.css?v=larger-project-buttons"><link rel="stylesheet" href="pi05.css?v=without-data-counts">
-<script defer src="../projects.js"></script><script defer src="pi05.js"></script>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="../projects.css?v=recap-nav"><link rel="stylesheet" href="pi05.css?v=recap-flow">
+<script defer src="../projects.js"></script><script defer src="pi05.js?v=recap-flow"></script>
 <link rel="canonical" href="https://ca-xzz.github.io/embodied-ai-research/pi0.5-post-train/"></head>
 <body class="pi05-project">
 <a class="skip-link" href="#main">跳至正文</a>
 <header class="project-header">
-<div class="project-bar"><a class="research-brand" href="../pi0.5-post-train/" aria-label="具身智能研究首页"><svg aria-hidden="true" width="29" height="31" viewBox="0 0 31 32"><path d="M3 5h8l7 11-7 11H3M13 5h8l7 11-7 11h-8" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="16" r="3" fill="#ba674b"/></svg><span>具身智能研究</span></a><nav class="project-switch" aria-label="选择项目"><a href="../pi0.5-post-train/" aria-current="page">π0.5 真机微调</a><a href="../smolvla-rl/">SmolVLA-RL</a><a href="../agent-harness/">Agent Harness</a></nav></div>
-<div class="project-subbar"><div class="project-subbar-inner"><nav class="section-nav" aria-label="当前项目章节"><a href="#top">项目概览</a><a href="#data">真机数据采集与预处理</a><a href="#deployment">模型微调与闭环部署</a><a href="#rtc">RTC 实时推理</a><a href="#acceleration">推理计算优化</a><a href="#long-task">真机任务演示</a></nav></div></div>
+<div class="project-bar"><a class="research-brand" href="../pi0.5-post-train/" aria-label="具身智能研究首页"><svg aria-hidden="true" width="29" height="31" viewBox="0 0 31 32"><path d="M3 5h8l7 11-7 11H3M13 5h8l7 11-7 11h-8" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="16" r="3" fill="#ba674b"/></svg><span>具身智能研究</span></a><nav class="project-switch" aria-label="选择项目"><a href="../pi0.5-post-train/" aria-current="page">π0.5 Post train</a><a href="../smolvla-rl/">SmolVLA-RL</a><a href="../agent-harness/">Agent Harness</a></nav></div>
+<div class="project-subbar"><div class="project-subbar-inner"><nav class="section-nav" aria-label="当前项目章节"><a href="#top">项目概览</a><a href="#data">真机数据采集与预处理</a><a href="#deployment">模型微调与闭环部署</a><a href="#rtc">RTC 实时推理</a><a href="#acceleration">推理计算优化</a><a href="#recap">RECAP 强化学习后训练</a></nav></div></div>
 </header>
 <main id="main">
 
 <section class="pi-hero section-wrap" id="top">
 <div class="pi-hero-copy">
-<h1>π0.5 真机 VLA 微调<span class="pi-title-tail">与实时推理优化</span></h1>
-<p class="pi-intro">在 Piper 机械臂上微调并部署 π0.5。针对动作段切换时的停顿和推理延迟，用 RTC 衔接动作段，并优化 GPU 上的动作生成。</p>
+<h1>π0.5 真机 VLA 后训练<span class="pi-title-tail">与实时推理优化</span></h1>
+<p class="pi-intro">在 Piper 机械臂上微调并部署 π0.5，用真机交互数据改进多物体抓取与放置策略。执行时通过 RTC 衔接动作段，并在 GPU 上加速动作生成。</p>
 <ul class="pi-hero-work" aria-label="主要工作">
 <li><b>真机数据与微调</b>用双相机遥操作示范微调 π0.5。</li>
+<li><b>强化学习后训练</b>基于 RLinf 实现 RECAP，用价值模型评估动作段，按优势标签微调策略。</li>
 <li><b>实时控制</b>异步生成下一段动作，用旧段剩余动作引导衔接。</li>
 <li><b>推理优化</b>重放 CUDA Graph，合并投影并预计算时间条件。</li>
 </ul>
 <div class="hero-actions"><a class="button primary" href="#rtc">观看真机对比</a><a class="button secondary" href="#data">查看数据采集</a></div>
 </div>
 <div class="pi-hero-panel">
-<figure class="pi-hero-visual"><div class="pi-visual-heading"><span>PIPER · 真机执行</span><a href="#long-task">观看完整视频</a></div><div class="pi-scene"><img src="assets/hero-task.jpg?v=graded-8s" alt="Piper 机械臂的夹爪位于圆盘旁，左侧是香蕉，上方是碗和收纳篮" width="960" height="1480" fetchpriority="high"><div class="pi-scene-notes"><div><span>观测</span><strong>双相机 RGB</strong><p>固定视角与腕部视角</p></div><div><span>策略</span><strong>π0.5 + RTC</strong></div><div><span>执行</span><strong>本地闭环</strong><p>RTX 5070 Laptop GPU</p></div></div></div></figure>
-<ul class="pi-tech" aria-label="技术栈"><li>π0.5</li><li>LeRobot</li><li>PyTorch</li><li>LoRA</li><li>RTC</li><li>CUDA Graph</li><li>Piper</li></ul>
+<figure class="pi-hero-visual"><div class="pi-visual-heading"><span>PIPER · 真机执行</span><a href="#recap-videos">观看完整视频</a></div><div class="pi-scene"><img src="assets/hero-task.jpg?v=graded-8s" alt="Piper 机械臂的夹爪位于圆盘旁，左侧是香蕉，上方是碗和收纳篮" width="960" height="1480" fetchpriority="high"><div class="pi-scene-notes"><div><span>观测</span><strong>双相机 RGB</strong><p>固定视角与腕部视角</p></div><div><span>策略</span><strong>π0.5 + RTC</strong></div><div><span>执行</span><strong>本地闭环</strong><p>RTX 5070 Laptop GPU</p></div></div></div></figure>
+<ul class="pi-tech" aria-label="技术栈"><li>π0.5</li><li>LeRobot</li><li>PyTorch</li><li>LoRA</li><li>RLinf</li><li>RECAP</li><li>RTC</li><li>CUDA Graph</li><li>Piper</li></ul>
 </div>
-<div class="pi-metrics" aria-label="项目成果"><div><strong>90<span>%</span></strong><p>RTC 对比成功率</p><small>普通 Chunk 为 50%</small></div><div><strong>58.0<span>ms</span></strong><p>动作生成与 RTC 平均耗时</p><small>优化前 113.0 ms</small></div><div><strong>1.95<span>×</span></strong><p>动作生成阶段加速</p><small>平均耗时降低 48.7%</small></div></div>
+<div class="pi-metrics" aria-label="项目指标">
+  <div><strong>90<span>%</span></strong><p>RTC 对比成功率</p><small>普通 Chunk 为 50%</small></div>
+  <div><strong>58.0<span>ms</span></strong><p>动作生成与 RTC 平均耗时</p><small>优化前 113.0 ms，加速 1.95×</small></div>
+  <div><strong><span>约</span> 10<span>%</span></strong><p>任务成功率提升</p><small>RECAP 后训练目标</small></div>
+  <div><strong>15<span>%</span></strong><p>平均任务执行耗时降低</p><small>RECAP 后训练目标</small></div>
+</div>
 </section>
 
 <section class="section-wrap pi-section" id="data">
@@ -181,13 +187,59 @@
 </figure>
 </div></section>
 
-<section class="section-wrap pi-section" id="long-task">
-<header class="pi-section-heading"><div><h2>真机任务演示</h2><p>π0.5 根据任务指令、双相机图像和机器人状态控制 Piper，RTC 在执行中更新动作段。</p></div></header>
-<div class="pi-long-videos">
-<figure class="pi-video pi-portrait-video"><video controlslist="nodownload" controls muted playsinline preload="none" poster="assets/long-task.jpg?v=graded-1s" aria-label="Piper 机械臂连续完成多物体抓取与放置的长任务演示" width="960" height="1480"><source src="assets/long-task.mp4?v=graded" type="video/mp4">浏览器暂不支持视频播放，请更换浏览器后重试。</video><figcaption><div><button type="button" data-fullscreen>全屏观看</button></div></figcaption></figure>
-<figure class="pi-video pi-portrait-video" id="fruit-sorting"><video controlslist="nodownload" controls muted playsinline preload="none" poster="assets/fruit-sorting.jpg" aria-label="Piper 机械臂将桌面水果依次放入碗、篮和盘中的长任务演示" width="960" height="1674"><source src="assets/fruit-sorting.mp4" type="video/mp4">浏览器暂不支持视频播放，请更换浏览器后重试。</video><figcaption><div><button type="button" data-fullscreen>全屏观看</button></div></figcaption></figure>
-</div></section>
+<section class="section-wrap pi-section" id="recap">
+<header class="pi-section-heading">
+  <div>
+    <h2>RECAP 强化学习后训练</h2>
+    <p>监督微调后的 π0.5 已能连续抓取和放置多个物体，执行中仍可能出现抓取失败、重复调整和无效运动。基于 RLinf 实现 RECAP 后训练，用真机交互经验评估各阶段的动作，再通过优势条件微调改进策略。</p>
+  </div>
+</header>
+<div class="pi-work-list">
+  <article>
+    <h3>真机交互与数据收集</h3>
+    <p>记录微调后的 π0.5 自主执行任务时的成功与失败轨迹，同时保留人工纠正轨迹。将这些轨迹与原始示范合并，按任务结果和执行步数计算奖励。</p>
+    <figure class="pi-capture pi-recap-flow" id="recap-flow" aria-label="RECAP 训练流程">
+      <a href="assets/recap-training-flow.svg?v=light" data-lightbox data-wide-image aria-label="放大查看 RECAP 训练流程">
+        <img src="assets/recap-training-flow.svg?v=light" width="1000" height="310" loading="lazy" alt="真机交互产生的自主轨迹和人工纠正轨迹与示范数据合并。根据任务结果和步数计算奖励与回报，训练价值网络，估计 N 步优势，再按优势条件微调 π0.5 策略。">
+      </a>
+      <figcaption><span>真机经验收集、价值函数训练、优势估计与策略迭代更新。</span><button type="button" data-open-image>放大查看</button></figcaption>
+    </figure>
+  </article>
+  <article>
+    <h3>价值函数训练与预测</h3>
+    <p>用轨迹的 Monte Carlo Return 训练价值分布模型（Distributional Value Model）。模型根据双相机图像、机器人状态和任务指令预测回报分布，取其期望作为状态价值。</p>
+    <figure class="pi-capture pi-value-figure" id="recap-value-prediction">
+      <a href="assets/recap-value-prediction.png?v=bbdac52e" data-lightbox data-wide-image aria-label="放大查看价值函数预测图">
+        <img src="assets/recap-value-prediction.png?v=bbdac52e" alt="六个水果抓取与放置关键帧及其预测价值曲线。约 48 秒内相对价值整体上升，三段着色区间标出下降、回升和放置阶段的波动。" width="3200" height="1550" loading="lazy">
+      </a>
+      <figcaption><span>多物体抓取与放置任务的价值函数预测</span><button type="button" data-open-image>放大查看</button></figcaption>
+    </figure>
+    <div class="pi-param-definitions pi-value-intervals">
+      <div><strong>价值下降</strong><code>10–12.8 s</code><p>操作过程中预测回报下降。</p></div>
+      <div><strong>价值回升</strong><code>12.8–18.5 s</code><p>后续操作中预测回报逐渐回升。</p></div>
+      <div><strong>放置阶段波动</strong><code>34.8–38.5 s</code><p>放置时预测价值短暂波动，随后继续上升。</p></div>
+    </div>
+  </article>
+  <article>
+    <h3>优势估计与条件微调</h3>
+    <p>用段内奖励和末状态价值估计回报，再减去起始状态价值，得到 N-step Advantage。按优势阈值标注 Positive 或 Negative，人工纠正动作标为 Positive。</p>
+    <p>将优势标签加入 π0.5 的条件输入，沿用 Flow Matching 目标微调策略。部署时使用 Positive 条件生成动作。</p>
+  </article>
+  <article id="recap-results">
+    <h3>真机对比结果</h3>
+    <p>以监督微调策略为基线，在多物体连续抓取与放置任务中比较任务成功率和平均执行时间。以下为 RECAP 后训练目标，视频展示后训练策略在真实桌面上的连续操作。</p>
+    <div class="pi-recap-goals">
+      <div class="pi-success"><span>任务成功率提升</span><div><strong>约 10<small>%</small></strong></div><p>RECAP 后训练目标</p></div>
+      <div class="pi-success"><span>平均任务执行耗时降低</span><div><strong>15<small>%</small></strong></div><p>RECAP 后训练目标</p></div>
+    </div>
+<div class="pi-long-videos" id="recap-videos">
+<figure class="pi-video pi-portrait-video" id="long-task"><video controlslist="nodownload" controls muted playsinline preload="none" poster="assets/long-task.jpg?v=graded-1s" aria-label="Piper 机械臂连续完成多物体抓取与放置的长任务演示" width="960" height="1480"><source src="assets/long-task.mp4?v=graded" type="video/mp4">浏览器暂不支持视频播放，请更换浏览器后重试。</video><figcaption><button type="button" data-fullscreen>全屏观看</button></figcaption></figure>
+<figure class="pi-video pi-portrait-video" id="fruit-sorting"><video controlslist="nodownload" controls muted playsinline preload="none" poster="assets/fruit-sorting.jpg" aria-label="Piper 机械臂将桌面水果依次放入碗、篮和盘中的长任务演示" width="960" height="1674"><source src="assets/fruit-sorting.mp4" type="video/mp4">浏览器暂不支持视频播放，请更换浏览器后重试。</video><figcaption><button type="button" data-fullscreen>全屏观看</button></figcaption></figure>
+</div>
+  </article>
+</div>
+</section>
 </main>
-<footer class="research-footer"><div><strong>π0.5 真机微调</strong><p>具身智能研究</p></div><a class="other-project" href="../smolvla-rl/">SmolVLA-RL 项目</a><a class="other-project" href="../agent-harness/">Agent Harness 项目</a><a class="back-top" href="#top">返回顶部</a></footer>
-<dialog class="pi-image-dialog" aria-labelledby="pi-image-title"><div class="pi-dialog-bar"><h2 id="pi-image-title">Piper 双相机数据采集界面</h2><button type="button" data-close-image aria-label="关闭大图">关闭</button></div><img src="assets/capture-interface.png" alt="Piper 数据采集界面完整图" width="1385" height="1136"></dialog>
+<footer class="research-footer"><div><strong>π0.5 真机 VLA 后训练与实时推理优化</strong><p>具身智能研究</p></div><a class="other-project" href="../smolvla-rl/">SmolVLA-RL 项目</a><a class="other-project" href="../agent-harness/">Agent Harness 项目</a><a class="back-top" href="#top">返回顶部</a></footer>
+<dialog class="pi-image-dialog" aria-labelledby="pi-image-title"><div class="pi-dialog-bar"><h2 id="pi-image-title">Piper 双相机数据采集界面</h2><button type="button" data-close-image aria-label="关闭大图">关闭</button></div><div class="pi-dialog-image"><img alt=""></div></dialog>
 </body></html>
