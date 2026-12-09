@@ -4,12 +4,12 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#69508e">
 <title>π0.5 真机 VLA 微调与实时推理优化 · 具身智能研究</title>
-<meta name="description" content="π0.5 真机 VLA 微调与实时推理优化。完成 Piper 与 LeRobot 适配及 160 条真机示范采集；动作专家全量微调，语言骨干使用 LoRA，视觉编码器冻结；通过 RTC 与 CUDA Graph 等优化，实现本地闭环控制与推理加速。">
+<meta name="description" content="π0.5 真机 VLA 微调与实时推理优化。完成 Piper 与 LeRobot 适配及真机示范采集；动作专家全量微调，语言骨干使用 LoRA，视觉编码器冻结；通过 RTC 与 CUDA Graph 等优化，实现本地闭环控制与推理加速。">
 <meta property="og:title" content="π0.5 真机 VLA 微调与实时推理优化">
-<meta property="og:description" content="160 条真机示范，RTC 对比实验成功率由 50% 提升至 90%；动作生成与 RTC 平均耗时由 113.0 ms 降至 58.0 ms，实现 1.95 倍加速。">
+<meta property="og:description" content="RTC 对比实验成功率由 50% 提升至 90%；动作生成与 RTC 平均耗时由 113.0 ms 降至 58.0 ms，实现 1.95 倍加速。">
 <meta property="og:type" content="website"><meta property="og:url" content="https://ca-xzz.github.io/embodied-ai-research/pi0.5-post-train/">
 <meta property="og:image" content="https://ca-xzz.github.io/embodied-ai-research/pi0.5-post-train/assets/hero-task.jpg?v=graded-8s">
-<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="../projects.css?v=larger-project-buttons"><link rel="stylesheet" href="pi05.css?v=combined-demos">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="../projects.css?v=larger-project-buttons"><link rel="stylesheet" href="pi05.css?v=without-data-counts">
 <script defer src="../projects.js"></script><script defer src="pi05.js"></script>
 <link rel="canonical" href="https://ca-xzz.github.io/embodied-ai-research/pi0.5-post-train/"></head>
 <body class="pi05-project">
@@ -35,7 +35,7 @@
 <figure class="pi-hero-visual"><div class="pi-visual-heading"><span>PIPER · 真机执行</span><a href="#long-task">观看完整视频</a></div><div class="pi-scene"><img src="assets/hero-task.jpg?v=graded-8s" alt="Piper 机械臂的夹爪位于圆盘旁，左侧是香蕉，上方是碗和收纳篮" width="960" height="1480" fetchpriority="high"><div class="pi-scene-notes"><div><span>观测</span><strong>双相机 RGB</strong><p>固定视角与腕部视角</p></div><div><span>策略</span><strong>π0.5 + RTC</strong></div><div><span>执行</span><strong>本地闭环</strong><p>RTX 5070 Laptop GPU</p></div></div></div></figure>
 <ul class="pi-tech" aria-label="技术栈"><li>π0.5</li><li>LeRobot</li><li>PyTorch</li><li>LoRA</li><li>RTC</li><li>CUDA Graph</li><li>Piper</li></ul>
 </div>
-<div class="pi-metrics" aria-label="项目成果"><div><strong>160<span>条</span></strong><p>真机示范轨迹</p><small>短任务 60 · 长任务 100</small></div><div><strong>90<span>%</span></strong><p>RTC 对比成功率</p><small>普通 Chunk 为 50%</small></div><div><strong>58.0<span>ms</span></strong><p>动作生成与 RTC 平均耗时</p><small>优化前 113.0 ms</small></div><div><strong>1.95<span>×</span></strong><p>动作生成阶段加速</p><small>平均耗时降低 48.7%</small></div></div>
+<div class="pi-metrics" aria-label="项目成果"><div><strong>90<span>%</span></strong><p>RTC 对比成功率</p><small>普通 Chunk 为 50%</small></div><div><strong>58.0<span>ms</span></strong><p>动作生成与 RTC 平均耗时</p><small>优化前 113.0 ms</small></div><div><strong>1.95<span>×</span></strong><p>动作生成阶段加速</p><small>平均耗时降低 48.7%</small></div></div>
 </section>
 
 <section class="section-wrap pi-section" id="data">
@@ -64,7 +64,7 @@
 </article>
 <article>
 <h3>数据集构建</h3>
-<p>短任务记录一次抓取放置。长任务连续操作多个物体，保留物体移动后的新观测和相邻操作之间的动作。</p><div class="pi-dataset"><div><strong>160 条真机示范</strong></div><div class="pi-dataset-bar" role="img" aria-label="短任务 60 条，占 37.5%；长任务 100 条，占 62.5%"><span></span><span></span></div><div class="pi-dataset-labels"><span><i class="short"></i>短任务 <b>60 条</b></span><span><i class="long"></i>长任务 <b>100 条</b></span></div></div>
+<p>短任务记录一次抓取放置。长任务连续操作多个物体，保留物体移动后的新观测和相邻操作之间的动作。</p>
 </article>
 </div>
 <div class="pi-normalization">
