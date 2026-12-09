@@ -69,3 +69,6 @@
 @media (max-width: 850px) {
   .pi-hero .pi-metrics { grid-row: 2; }
 }
+
+.pi-long-layout + .pi-long-layout { margin-top: 48px; padding-top: 48px; border-top: 1px solid var(--line); }
+#fruit-sorting video { aspect-ratio: 960 / 1674; }
