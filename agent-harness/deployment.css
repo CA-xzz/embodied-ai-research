@@ -22,8 +22,9 @@
 .perception-flow {
   --arrow-gap: clamp(16px, 3vw, 36px);
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(9rem, 1fr));
   gap: var(--arrow-gap);
+  overflow-x: auto;
   padding: 0;
   margin: 22px 0;
   list-style: none;
@@ -100,6 +101,7 @@
 .deployment-part .task-demo { margin-top: 18px; }
 .task-heading h4 span { margin-left: 8px; color: var(--muted); font: .8125rem ui-monospace, SFMono-Regular, Menlo, monospace; }
 .deployment-part .video-card { max-width: 780px; }
+.deployment-part .video-card .project-tech { margin: 0; }
 .gear-video-placeholder {
   display: grid;
   place-content: center;

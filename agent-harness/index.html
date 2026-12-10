@@ -17,7 +17,7 @@
 <script defer="" src="../app.js?v=static-harness-20261204"></script>
 <link rel="stylesheet" href="architecture.css?v=report-v2"/>
 <script defer src="architecture.js"></script>
-<link rel="stylesheet" href="deployment.css"/>
+<link rel="stylesheet" href="deployment.css?v=point-cloud"/>
 <script defer src="deployment.js"></script>
 <link href="../projects.css?v=recap-nav" rel="stylesheet"/><script defer="" src="../projects.js"></script><link rel="canonical" href="https://ca-xzz.github.io/embodied-ai-research/agent-harness/"></head>
 <body class="harness-project">
@@ -33,7 +33,7 @@
 <p class="hero-description">VLM 根据任务目标和场景观测生成 Python 策略，调用几何技能和 SmolVLA 完成多阶段操作。</p>
 <p class="hero-description">每次技能调用都返回执行结果。当前策略可据此调整下一步。若策略结束后任务仍未完成，Harness 可请求重新规划。</p>
 <div class="hero-actions"><a class="button primary" href="#architecture">查看系统架构</a><a class="button secondary" href="#videos"><svg aria-hidden="true" height="17" viewbox="0 0 15 17" width="15"><path d="M3 2l10 6.5L3 15z" fill="currentColor"></path></svg>观看任务视频</a></div>
-<ul class="project-tech" aria-label="技术栈"><li>VLM</li><li>Code-as-Policy</li><li>Agent Harness</li><li>SmolVLA</li><li>Python Runtime</li><li>RoboCasa365</li><li>SAM 2.1</li><li>RGB-D</li><li>Piper</li></ul>
+<ul class="project-tech" aria-label="技术栈"><li>VLM</li><li>Code-as-Policy</li><li>Agent Harness</li><li>SmolVLA</li><li>Python Runtime</li><li>RoboCasa365</li><li>SAM 2.1</li><li>RGB-D</li><li>Piper</li><li>Point Cloud</li></ul>
 </div>
 <div class="hero-visual">
 
@@ -52,7 +52,7 @@
 <li><strong>任务规划</strong>VLM 生成含条件分支、循环和技能调用的 Python 策略。</li>
 <li><strong>执行系统</strong>管理任务上下文、注册技能、执行策略并记录反馈。</li>
 <li><strong>机器人技能</strong>统一封装几何控制与 SmolVLA，逐次检查结束条件。</li>
-<li><strong>真机部署</strong>基于 SAM 2.1 与 RGB-D 点云实现物体及局部结构的三维定位，适配真机场景感知、几何技能与执行反馈接口。</li>
+<li><strong>真机部署</strong>结合 SAM 2.1、RGB-D 反投影与 MAD 滤波实现物体及局部结构的三维定位，适配真机场景感知、几何技能与执行反馈接口。</li>
 </ul>
 </div>
 <section class="section-wrap content-section" id="architecture">
@@ -275,19 +275,23 @@ observe()</code></pre></details>
   </section>
 
   <section class="deployment-part" aria-labelledby="perception-title">
-    <h3 id="perception-title">基于 SAM 2.1 的视觉感知与三维定位</h3>
-    <p>利用 SAM 2.1 Tiny 分割目标物体及局部结构，从 RGB-D 点云中提取掩膜内的点，估计物体的位置、尺寸及操作所需的几何特征。定位结果统一转换至机器人基座坐标系。</p>
-    <ol class="perception-flow" aria-label="从视觉分割到三维定位的流程">
+    <h3 id="perception-title">视觉分割与三维几何定位</h3>
+    <p>利用 SAM 2.1 Tiny 分割目标物体及局部结构，通过 RGB-D 反投影获取掩膜内的三维点云，采用 MAD 滤波剔除离群点，估计物体位置、尺寸及操作所需的几何特征，并统一转换至机器人基座坐标系。</p>
+    <ol class="perception-flow" tabindex="0" aria-label="从视觉分割到三维定位的流程">
       <li class="harness-module">
-        <strong>视觉分割</strong><span>物体与局部结构掩膜</span>
+        <strong title="SAM 2.1 Tiny">视觉分割</strong><span>物体与局部结构掩膜</span>
       </li>
       <li class="harness-module">
         <svg aria-hidden="true" viewBox="0 0 24 12"><path d="M0 6h21m-5-4 5 4-5 4"/></svg>
-        <strong>点云提取</strong><span>掩膜内的 RGB-D 点云</span>
+        <strong title="Back-projection">RGB-D 反投影</strong><span>二维像素到三维点云</span>
       </li>
       <li class="harness-module">
         <svg aria-hidden="true" viewBox="0 0 24 12"><path d="M0 6h21m-5-4 5 4-5 4"/></svg>
-        <strong>三维几何估计</strong><span>基座坐标系下的位置与尺寸</span>
+        <strong title="Median Absolute Deviation">MAD 滤波</strong><span>异常深度及离群点剔除</span>
+      </li>
+      <li class="harness-module">
+        <svg aria-hidden="true" viewBox="0 0 24 12"><path d="M0 6h21m-5-4 5 4-5 4"/></svg>
+        <strong title="Geometry Estimation">三维几何估计</strong><span>基座坐标系下的位置、尺寸与朝向</span>
       </li>
     </ol>
 
@@ -295,7 +299,7 @@ observe()</code></pre></details>
       <img src="assets/gear-scene.jpg" width="2670" height="1080" loading="lazy" alt="桌面上的三个齿轮、底板与三根装配轴按颜色分割，右侧列出各目标在基座坐标系下的位置和尺寸估计。"/>
       <figcaption>
         <h4>场景级物体分割与定位</h4>
-        <p>提取齿轮、装配底板及装配轴的目标点云，估计各物体的三维位置与几何属性。</p>
+        <p>通过实例分割、RGB-D 反投影及点云滤波，估计齿轮、装配底板和装配轴的三维位置与几何属性。</p>
         <a href="assets/gear-scene.jpg" class="enlarge-image" aria-label="放大查看场景级物体分割与定位">放大查看</a>
       </figcaption>
     </figure>
@@ -314,7 +318,7 @@ observe()</code></pre></details>
     <div class="harness-module-notes deployment-cards">
       <article class="harness-module">
         <h4>结构化场景观测</h4>
-        <p>将视觉定位结果写入 Task Context，供 Planner 和机器人技能读取物体状态。</p>
+        <p>将物体位置及几何估计结果写入 Task Context，供 Planner 和机器人技能读取。</p>
         <div class="mechanism-spec">位置 / 尺寸 / 局部结构</div>
       </article>
       <article class="harness-module">
@@ -324,7 +328,7 @@ observe()</code></pre></details>
       </article>
       <article class="harness-module">
         <h4>执行状态反馈</h4>
-        <p>将新的视觉观测与机器人状态写回任务上下文，供后续规划和技能结果核对使用。</p>
+        <p>将新的视觉观测与机器人状态写回任务上下文，供结果校验与后续规划使用。</p>
         <div class="mechanism-spec">状态更新 / 结果校验</div>
       </article>
     </div>
@@ -339,7 +343,7 @@ observe()</code></pre></details>
       </svg>
       <div class="deployment-environments">
         <div class="harness-module"><strong>RoboCasa365 仿真</strong><span>仿真环境状态</span><span>仿真技能接口</span><span>物理状态反馈</span></div>
-        <div class="harness-module"><strong>Piper 真机</strong><span>SAM 2.1 + RGB-D</span><span>真机技能接口</span><span>视觉与机器人状态</span></div>
+        <div class="harness-module"><strong>Piper 真机</strong><span>SAM 2.1 + RGB-D Geometry</span><span>真机技能接口</span><span>视觉与机器人状态</span></div>
       </div>
       <figcaption>仿真与真机共用任务规划与执行架构，分别接入各自的感知、控制和反馈接口。</figcaption>
     </figure>
@@ -349,14 +353,20 @@ observe()</code></pre></details>
     <p class="eyebrow" lang="en">Real-world Demo</p>
     <h3 id="real-demo-title">真机执行演示</h3>
     <article class="task-demo">
-      <div class="task-heading">
+      <div class="task-heading"><div>
         <h4>多阶段齿轮装配 <span lang="en">Gear Assembly</span></h4>
-      </div>
+        <p>根据任务指令获取齿轮及装配轴的空间信息，生成 Python 策略，调用几何技能完成抓取、转移与装配。</p>
+      </div></div>
       <figure class="video-card">
         <div class="gear-video-placeholder">
           <svg width="40" height="32" viewBox="0 0 40 32" fill="none" aria-hidden="true"><rect x="1" y="1" width="38" height="30" rx="4"/><path d="M9 1v30M31 1v30M1 10h8M1 22h8M31 10h8M31 22h8"/></svg>
           <span>真机执行视频待更新</span>
         </div>
+        <figcaption>
+          <ul class="project-tech" aria-label="齿轮装配演示技术栈">
+            <li>Piper</li><li>SAM 2.1 Tiny</li><li>RGB-D</li><li>Geometry Skill</li><li>Code-as-Policy</li>
+          </ul>
+        </figcaption>
       </figure>
     </article>
   </section>
