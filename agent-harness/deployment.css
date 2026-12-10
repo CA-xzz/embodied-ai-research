@@ -100,18 +100,8 @@
 .deployment-part > .eyebrow { margin-bottom: 6px; }
 .deployment-part .task-demo { margin-top: 18px; }
 .task-heading h4 span { margin-left: 8px; color: var(--muted); font: .8125rem ui-monospace, SFMono-Regular, Menlo, monospace; }
-.deployment-part .video-card { max-width: 780px; }
+.deployment-part .real-scene-card video { aspect-ratio: auto; }
 .deployment-part .video-card .project-tech { margin: 0; }
-.gear-video-placeholder {
-  display: grid;
-  place-content: center;
-  justify-items: center;
-  gap: 10px;
-  aspect-ratio: 16 / 9;
-  background: #14242e;
-  color: #e2e6e9;
-}
-.gear-video-placeholder svg { stroke: currentColor; stroke-width: 1.5; }
 
 .perception-viewer {
   padding: 0;
