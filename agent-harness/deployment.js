@@ -12,11 +12,11 @@
     link.addEventListener('click', event => {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
-      const figure = link.closest('figure');
-      title.textContent = figure.querySelector('h4').textContent;
-      image.alt = figure.querySelector('img').alt;
+      const thumbnail = link.querySelector('img');
+      title.textContent = thumbnail.alt;
+      image.alt = thumbnail.alt;
       image.src = link.href;
-      dialog.classList.toggle('is-local', Boolean(figure.closest('.local-structure, .gear-closeups')));
+      dialog.classList.toggle('is-local', Boolean(link.closest('.gear-closeups')));
       viewport.classList.remove('original-size');
       scale.setAttribute('aria-pressed', 'false');
       dialog.showModal();

@@ -17,8 +17,8 @@
 <script defer="" src="../app.js?v=video-caption"></script>
 <link rel="stylesheet" href="architecture.css?v=report-v2"/>
 <script defer src="architecture.js"></script>
-<link rel="stylesheet" href="deployment.css?v=gear-closeups"/>
-<script defer src="deployment.js?v=gear-closeups"></script>
+<link rel="stylesheet" href="deployment.css?v=compact-gallery"/>
+<script defer src="deployment.js?v=compact-gallery"></script>
 <link href="../projects.css?v=recap-nav" rel="stylesheet"/><script defer="" src="../projects.js"></script><link rel="canonical" href="https://ca-xzz.github.io/embodied-ai-research/agent-harness/"></head>
 <body class="harness-project">
 <a class="skip-link" href="#main">跳至正文</a>
@@ -294,50 +294,20 @@ observe()</code></pre></details>
       </li>
     </ol>
 
-    <figure class="perception-result">
-      <img src="assets/gear-scene.jpg" width="2670" height="1080" loading="lazy" alt="桌面上的三个齿轮、底板与三根装配轴按颜色分割，右侧列出各目标在基座坐标系下的位置和尺寸估计。"/>
-      <figcaption>
-        <h4>场景级物体分割与定位</h4>
-        <p>通过实例分割、RGB-D 反投影及点云滤波，估计齿轮、装配底板和装配轴的三维位置与几何属性。</p>
-        <a href="assets/gear-scene.jpg" class="enlarge-image" aria-label="放大查看场景级物体分割与定位">放大查看</a>
-      </figcaption>
-    </figure>
-    <figure class="perception-result" id="gear-parts-scene">
-      <img src="assets/gear-parts-scene.jpg" width="2670" height="1770" loading="lazy" alt="左、中、右三个齿轮的轮盘与中心凸台分别以彩色掩膜标出，右侧列出各结构在机器人基座坐标系下的几何估计。"/>
-      <figcaption>
-        <h4>齿轮轮盘与中心凸台的分割定位</h4>
-        <a href="assets/gear-parts-scene.jpg" class="enlarge-image" aria-label="放大查看齿轮轮盘与中心凸台的分割定位">放大查看</a>
-      </figcaption>
-    </figure>
-    <div class="gear-closeups" role="group" aria-label="三个齿轮的局部放大图">
-      <figure class="perception-result">
-        <img src="assets/gear-parts-left.png" width="236" height="177" loading="lazy" alt="左侧小齿轮的局部放大图，轮盘和凸台顶面以不同颜色标出。"/>
-        <figcaption><h4>左侧小齿轮</h4><a class="enlarge-image" href="assets/gear-parts-left.png" aria-label="放大查看左侧小齿轮">放大查看</a></figcaption>
-      </figure>
-      <figure class="perception-result">
-        <img src="assets/gear-parts-center.png" width="336" height="252" loading="lazy" alt="中间大齿轮的局部放大图，可见轮盘、中心凸台和顶面分割边界。"/>
-        <figcaption><h4>中间大齿轮</h4><a class="enlarge-image" href="assets/gear-parts-center.png" aria-label="放大查看中间大齿轮">放大查看</a></figcaption>
-      </figure>
-      <figure class="perception-result">
-        <img src="assets/gear-parts-right.png" width="252" height="189" loading="lazy" alt="右侧小齿轮的局部放大图，可见轮盘外缘和凸台顶面的分割边界。"/>
-        <figcaption><h4>右侧小齿轮</h4><a class="enlarge-image" href="assets/gear-parts-right.png" aria-label="放大查看右侧小齿轮">放大查看</a></figcaption>
-      </figure>
+    <div class="perception-gallery" id="gear-parts-scene">
+      <div class="scene-pair" role="group" aria-label="场景分割与三维定位结果">
+        <a class="enlarge-image" href="assets/gear-scene.jpg"><img src="assets/gear-scene.jpg" width="2670" height="1080" loading="lazy" alt="齿轮、底板和装配轴的分割结果与三维定位参数"/></a>
+        <a class="enlarge-image" href="assets/gear-parts-scene.jpg"><img src="assets/gear-parts-scene.jpg" width="2670" height="1770" loading="lazy" alt="三个齿轮的轮盘、中心凸台及其三维定位参数"/></a>
+      </div>
+      <div class="gear-closeups" role="group" aria-label="三个齿轮和三个中心凸台的局部图">
+        <a class="enlarge-image" href="assets/gear-parts-left.png"><img src="assets/gear-parts-left.png" width="236" height="177" loading="lazy" alt="左侧小齿轮的分割结果"/></a>
+        <a class="enlarge-image" href="assets/gear-parts-center.png"><img src="assets/gear-parts-center.png" width="336" height="252" loading="lazy" alt="中间大齿轮的分割结果"/></a>
+        <a class="enlarge-image" href="assets/gear-parts-right.png"><img src="assets/gear-parts-right.png" width="252" height="189" loading="lazy" alt="右侧小齿轮的分割结果"/></a>
+        <a class="enlarge-image" href="assets/gear-hub-left.png"><img src="assets/gear-hub-left.png" width="472" height="428" loading="lazy" alt="左图中的中心凸台轮廓"/></a>
+        <a class="enlarge-image" href="assets/gear-hub-center.png"><img src="assets/gear-hub-center.png" width="472" height="428" loading="lazy" alt="中图中的中心凸台轮廓"/></a>
+        <a class="enlarge-image" href="assets/gear-hub-right.png"><img src="assets/gear-hub-right.png" width="472" height="428" loading="lazy" alt="右图中的中心凸台轮廓"/></a>
+      </div>
     </div>
-    <figure class="perception-result">
-      <img src="assets/gear-hub-contours.png" width="1416" height="428" loading="lazy" alt="三个齿轮的中心凸台近景，绿色轮廓线圈出各凸台的顶面，中央轴孔清晰可见。"/>
-      <figcaption>
-        <h4>三个齿轮的中心凸台轮廓</h4>
-        <a href="assets/gear-hub-contours.png" class="enlarge-image" aria-label="放大查看三个齿轮的中心凸台轮廓">放大查看</a>
-      </figcaption>
-    </figure>
-    <figure class="perception-result local-structure">
-      <img src="assets/gear-detail.png" width="215" height="180" loading="lazy" alt="齿轮局部图以不同颜色的掩膜标出轮盘与中心凸台。"/>
-      <figcaption>
-        <h4>面向操作的局部结构定位</h4>
-        <p>进一步分割齿轮轮盘与中心凸台，提取抓取和装配所需的局部几何信息。</p>
-        <a href="assets/gear-detail.png" class="enlarge-image" aria-label="放大查看面向操作的局部结构定位">放大查看</a>
-      </figcaption>
-    </figure>
   </section>
 
   <section class="deployment-part" aria-labelledby="hardware-skills-title">
