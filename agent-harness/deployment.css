@@ -46,8 +46,6 @@
 
 .perception-gallery {
   --gallery-gap: clamp(4px, 1vw, 12px);
-  max-width: 960px;
-  margin-inline: auto;
 }
 .scene-pair,
 .gear-closeups {
