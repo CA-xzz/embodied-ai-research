@@ -16,7 +16,7 @@
       title.textContent = figure.querySelector('h4').textContent;
       image.alt = figure.querySelector('img').alt;
       image.src = link.href;
-      dialog.classList.toggle('is-local', figure.classList.contains('local-structure'));
+      dialog.classList.toggle('is-local', Boolean(figure.closest('.local-structure, .gear-closeups')));
       viewport.classList.remove('original-size');
       scale.setAttribute('aria-pressed', 'false');
       dialog.showModal();

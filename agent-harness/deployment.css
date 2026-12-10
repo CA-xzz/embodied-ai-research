@@ -51,7 +51,13 @@
   border-radius: 12px;
   background: white;
 }
-.perception-result + .perception-result { margin-top: 16px; }
+.deployment-part > .perception-result + .perception-result { margin-top: 16px; }
+.gear-closeups {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-block: 16px;
+}
 .perception-result img {
   display: block;
   width: 100%;
@@ -127,6 +133,7 @@
   .deployment-cards { grid-template-columns: 1fr; }
 }
 @media (max-width: 560px) {
+  .gear-closeups { grid-template-columns: 1fr; }
   #deployment .report-table th[scope="row"] { width: 1%; white-space: nowrap; }
   .perception-flow li { padding: 10px 4px; }
   .perception-flow strong { font-size: .875rem; }
