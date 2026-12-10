@@ -99,10 +99,8 @@
 
 .deployment-part > .eyebrow { margin-bottom: 6px; }
 .deployment-part .task-demo { margin-top: 18px; }
-.task-heading h4 span { margin-left: 8px; color: var(--muted); font: .8125rem ui-monospace, SFMono-Regular, Menlo, monospace; }
 .deployment-part .real-scene-card { width: min(100%, 900px); }
 .deployment-part .real-scene-card video { aspect-ratio: auto; }
-.deployment-part .video-card .project-tech { margin: 0; }
 
 .perception-viewer {
   padding: 0;

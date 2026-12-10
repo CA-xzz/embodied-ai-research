@@ -14,7 +14,7 @@
 <meta content="https://ca-xzz.github.io/embodied-ai-research/assets/agent-harness-illustration.png" property="og:image"/>
 <link href="../assets/favicon.svg" rel="icon" type="image/svg+xml"/>
 <link href="../style.css?v=sim-demos" rel="stylesheet"/>
-<script defer="" src="../app.js?v=static-harness-20261204"></script>
+<script defer="" src="../app.js?v=video-caption"></script>
 <link rel="stylesheet" href="architecture.css?v=report-v2"/>
 <script defer src="architecture.js"></script>
 <link rel="stylesheet" href="deployment.css?v=paired-demo"/>
@@ -33,7 +33,6 @@
 <p class="hero-description">VLM 根据任务目标和场景观测生成 Python 策略，调用几何技能和 SmolVLA 完成多阶段操作。</p>
 <p class="hero-description">每次技能调用都返回执行结果。当前策略可据此调整下一步。若策略结束后任务仍未完成，Harness 可请求重新规划。</p>
 <div class="hero-actions"><a class="button primary" href="#architecture">查看系统架构</a><a class="button secondary" href="#videos"><svg aria-hidden="true" height="17" viewbox="0 0 15 17" width="15"><path d="M3 2l10 6.5L3 15z" fill="currentColor"></path></svg>观看任务视频</a></div>
-<ul class="project-tech" aria-label="技术栈"><li>VLM</li><li>Code-as-Policy</li><li>Agent Harness</li><li>SmolVLA</li><li>Python Runtime</li><li>RoboCasa365</li><li>SAM 2.1</li><li>RGB-D</li><li>Piper</li><li>Point Cloud</li></ul>
 </div>
 <div class="hero-visual">
 
@@ -354,20 +353,15 @@ observe()</code></pre></details>
     <h3 id="real-demo-title">真机执行演示</h3>
     <article class="task-demo">
       <div class="task-heading"><div>
-        <h4>多阶段齿轮装配 <span lang="en">Gear Assembly</span></h4>
+        <h4>多阶段齿轮精细装配</h4>
         <p>根据任务指令获取齿轮及装配轴的空间信息，生成 Python 策略，调用几何技能完成抓取、转移与装配。</p>
       </div></div>
       <figure class="video-card real-scene-card">
         <video controls playsinline muted controlslist="nodownload" preload="none" width="1152" height="1008"
-               poster="assets/gear-assembly.jpg?v=13f90e0b96" aria-label="Piper 机械臂齿轮装配，两段实机录像并排原速播放，静音">
+               poster="assets/gear-assembly.jpg?v=13f90e0b96" aria-label="多阶段齿轮精细装配，两段实机录像并排原速播放，静音">
           <source src="assets/gear-assembly.mp4?v=10d79e1007" type="video/mp4"/>
           浏览器暂不支持视频播放，请更换浏览器后重试。
         </video>
-        <figcaption>
-          <ul class="project-tech" aria-label="齿轮装配演示技术栈">
-            <li>Piper</li><li>SAM 2.1 Tiny</li><li>RGB-D</li><li>Geometry Skill</li><li>Code-as-Policy</li>
-          </ul>
-        </figcaption>
       </figure>
     </article>
   </section>

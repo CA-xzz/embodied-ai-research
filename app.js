@@ -14,6 +14,7 @@ videos.forEach(video => {
     const note = document.createElement('p');
     note.className = 'video-error';
     note.textContent = '视频暂时无法播放，请刷新页面后重试。';
-    figure.querySelector('figcaption').prepend(note);
+    const caption = figure.querySelector('figcaption') || figure.appendChild(document.createElement('figcaption'));
+    caption.prepend(note);
   });
 });
