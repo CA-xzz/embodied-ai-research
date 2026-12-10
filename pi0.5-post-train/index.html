@@ -210,8 +210,8 @@
     <p>用轨迹的 Monte Carlo Return 训练价值分布模型（Distributional Value Model）。模型根据双相机图像、机器人状态和任务指令预测回报分布，取其期望作为状态价值。</p>
     <p>价值模型过拟合优化：针对小规模真机数据下价值模型容易记忆轨迹回报、导致 Advantage 区分度下降的问题，采用以 Episode 为单位的五折 Cross-fitting。每条轨迹由未参与该轨迹训练的价值模型进行预测，并使用同一模型计算前后状态价值，减轻过拟合对优势估计的影响。</p>
     <figure class="pi-capture pi-value-figure" id="recap-value-prediction">
-      <a href="assets/recap-value-prediction.png?v=bbdac52e" data-lightbox data-wide-image aria-label="放大查看价值函数预测图">
-        <img src="assets/recap-value-prediction.png?v=bbdac52e" alt="六个水果抓取与放置关键帧及其预测价值曲线。约 48 秒内相对价值整体上升，三段着色区间标出下降、回升和放置阶段的波动。" width="3200" height="1550" loading="lazy">
+      <a href="assets/recap-value-prediction.png?v=d1d1761f" data-lightbox data-wide-image aria-label="放大查看价值函数预测图">
+        <img src="assets/recap-value-prediction.png?v=d1d1761f" alt="六个水果抓取与放置关键帧及其预测价值曲线。约 48 秒内相对价值整体上升，三段着色区间标出下降、回升和放置阶段的波动。" width="3200" height="1702" loading="lazy">
       </a>
       <figcaption><span>多物体抓取与放置任务的价值函数预测</span><button type="button" data-open-image>放大查看</button></figcaption>
     </figure>
