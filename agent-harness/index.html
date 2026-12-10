@@ -17,12 +17,14 @@
 <script defer="" src="../app.js?v=static-harness-20261204"></script>
 <link rel="stylesheet" href="architecture.css?v=report-v2"/>
 <script defer src="architecture.js"></script>
+<link rel="stylesheet" href="deployment.css"/>
+<script defer src="deployment.js"></script>
 <link href="../projects.css?v=recap-nav" rel="stylesheet"/><script defer="" src="../projects.js"></script><link rel="canonical" href="https://ca-xzz.github.io/embodied-ai-research/agent-harness/"></head>
 <body class="harness-project">
 <a class="skip-link" href="#main">跳至正文</a>
 <header class="project-header"><div class="project-bar"><a aria-label="具身智能研究首页" class="research-brand" href="../pi0.5-post-train/"><svg aria-hidden="true" height="31" viewbox="0 0 31 32" width="29"><path d="M3 5h8l7 11-7 11H3M13 5h8l7 11-7 11h-8" fill="none" stroke="currentColor" stroke-width="2"></path><circle cx="18" cy="16" fill="#ba674b" r="3"></circle></svg><span>具身智能研究</span></a><nav aria-label="选择项目" class="project-switch"><a href="../pi0.5-post-train/">π0.5 Post train</a><a href="../smolvla-rl/">SmolVLA-RL</a><a aria-current="page" href="../agent-harness/">Agent Harness</a></nav></div><div class="project-subbar"><div class="project-subbar-inner"><span class="project-subtitle">机器人 Agent Harness</span>
 <nav aria-label="当前项目章节" class="section-nav">
-<a href="#top">项目概览</a><a href="#architecture">系统架构</a><a href="#policy">策略规划与执行</a><a href="#skills">机器人技能</a><a href="#recovery">执行反馈与恢复</a><a href="#experiments">仿真实验</a><a href="#videos">仿真执行演示</a>
+<a href="#top">项目概览</a><a href="#architecture">系统架构</a><a href="#policy">策略规划与执行</a><a href="#skills">机器人技能</a><a href="#recovery">执行反馈与恢复</a><a href="#experiments">仿真实验</a><a href="#videos">仿真执行演示</a><a href="#deployment">真机部署</a>
 </nav></div></div></header>
 <main id="main">
 <section class="hero section-wrap" id="top">
@@ -31,7 +33,7 @@
 <p class="hero-description">VLM 根据任务目标和场景观测生成 Python 策略，调用几何技能和 SmolVLA 完成多阶段操作。</p>
 <p class="hero-description">每次技能调用都返回执行结果。当前策略可据此调整下一步。若策略结束后任务仍未完成，Harness 可请求重新规划。</p>
 <div class="hero-actions"><a class="button primary" href="#architecture">查看系统架构</a><a class="button secondary" href="#videos"><svg aria-hidden="true" height="17" viewbox="0 0 15 17" width="15"><path d="M3 2l10 6.5L3 15z" fill="currentColor"></path></svg>观看任务视频</a></div>
-<ul class="project-tech" aria-label="技术栈"><li>VLM</li><li>Code-as-Policy</li><li>Agent Harness</li><li>SmolVLA</li><li>Python Runtime</li><li>RoboCasa365</li></ul>
+<ul class="project-tech" aria-label="技术栈"><li>VLM</li><li>Code-as-Policy</li><li>Agent Harness</li><li>SmolVLA</li><li>Python Runtime</li><li>RoboCasa365</li><li>SAM 2.1</li><li>RGB-D</li><li>Piper</li></ul>
 </div>
 <div class="hero-visual">
 
@@ -50,6 +52,7 @@
 <li><strong>任务规划</strong>VLM 生成含条件分支、循环和技能调用的 Python 策略。</li>
 <li><strong>执行系统</strong>管理任务上下文、注册技能、执行策略并记录反馈。</li>
 <li><strong>机器人技能</strong>统一封装几何控制与 SmolVLA，逐次检查结束条件。</li>
+<li><strong>真机部署</strong>基于 SAM 2.1 与 RGB-D 点云实现物体及局部结构的三维定位，适配真机场景感知、几何技能与执行反馈接口。</li>
 </ul>
 </div>
 <section class="section-wrap content-section" id="architecture">
@@ -248,7 +251,125 @@ observe()</code></pre></details>
 </div></article>
 
 </section>
+<section class="section-wrap content-section harness-method" id="deployment" aria-labelledby="deployment-title">
+  <header class="section-heading">
+    <div><p class="eyebrow" lang="en">Real-world Deployment</p><h2 id="deployment-title">Agent Harness 真机部署</h2></div>
+  </header>
+
+  <section class="deployment-part" aria-labelledby="adaptation-title">
+    <h3 id="adaptation-title">仿真到真机的适配</h3>
+    <p>将 Agent Harness 从 RoboCasa365 迁移至 Piper 机械臂，保留上层任务规划与策略执行架构，适配真实场景感知、几何技能和执行状态反馈。</p>
+    <div class="report-scroll">
+      <table class="report-table">
+        <caption class="sr-only">Agent Harness 在仿真与真机环境中的模块对比</caption>
+        <thead><tr><th scope="col">模块</th><th scope="col">仿真环境</th><th scope="col">真机环境</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">场景感知</th><td>仿真环境状态</td><td>RGB-D 视觉感知</td></tr>
+          <tr><th scope="row">物体定位</th><td>物体坐标与几何属性</td><td>SAM 2.1 + 点云几何估计</td></tr>
+          <tr><th scope="row">技能执行</th><td>仿真运动控制</td><td>真机运动规划与控制接口</td></tr>
+          <tr><th scope="row">状态反馈</th><td>物理状态与接触信息</td><td>视觉观测与机器人状态</td></tr>
+          <tr><th scope="row">规划与执行</th><td>Code-as-Policy + Harness</td><td>复用上层架构</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="deployment-part" aria-labelledby="perception-title">
+    <h3 id="perception-title">基于 SAM 2.1 的视觉感知与三维定位</h3>
+    <p>利用 SAM 2.1 Tiny 分割目标物体及局部结构，从 RGB-D 点云中提取掩膜内的点，估计物体的位置、尺寸及操作所需的几何特征。定位结果统一转换至机器人基座坐标系。</p>
+    <ol class="perception-flow" aria-label="从视觉分割到三维定位的流程">
+      <li class="harness-module">
+        <strong>视觉分割</strong><span>物体与局部结构掩膜</span>
+      </li>
+      <li class="harness-module">
+        <svg aria-hidden="true" viewBox="0 0 24 12"><path d="M0 6h21m-5-4 5 4-5 4"/></svg>
+        <strong>点云提取</strong><span>掩膜内的 RGB-D 点云</span>
+      </li>
+      <li class="harness-module">
+        <svg aria-hidden="true" viewBox="0 0 24 12"><path d="M0 6h21m-5-4 5 4-5 4"/></svg>
+        <strong>三维几何估计</strong><span>基座坐标系下的位置与尺寸</span>
+      </li>
+    </ol>
+
+    <figure class="perception-result">
+      <img src="assets/gear-scene.jpg" width="2670" height="1080" loading="lazy" alt="桌面上的三个齿轮、底板与三根装配轴按颜色分割，右侧列出各目标在基座坐标系下的位置和尺寸估计。"/>
+      <figcaption>
+        <h4>场景级物体分割与定位</h4>
+        <p>提取齿轮、装配底板及装配轴的目标点云，估计各物体的三维位置与几何属性。</p>
+        <a href="assets/gear-scene.jpg" class="enlarge-image" aria-label="放大查看场景级物体分割与定位">放大查看</a>
+      </figcaption>
+    </figure>
+    <figure class="perception-result local-structure">
+      <img src="assets/gear-detail.png" width="215" height="180" loading="lazy" alt="齿轮局部图以不同颜色的掩膜标出轮盘与中心凸台。"/>
+      <figcaption>
+        <h4>面向操作的局部结构定位</h4>
+        <p>进一步分割齿轮轮盘与中心凸台，提取抓取和装配所需的局部几何信息。</p>
+        <a href="assets/gear-detail.png" class="enlarge-image" aria-label="放大查看面向操作的局部结构定位">放大查看</a>
+      </figcaption>
+    </figure>
+  </section>
+
+  <section class="deployment-part" aria-labelledby="hardware-skills-title">
+    <h3 id="hardware-skills-title">真机技能适配与状态反馈</h3>
+    <div class="harness-module-notes deployment-cards">
+      <article class="harness-module">
+        <h4>结构化场景观测</h4>
+        <p>将视觉定位结果写入 Task Context，供 Planner 和机器人技能读取物体状态。</p>
+        <div class="mechanism-spec">位置 / 尺寸 / 局部结构</div>
+      </article>
+      <article class="harness-module">
+        <h4>几何技能适配</h4>
+        <p>根据物体及局部结构的坐标确定目标位姿，通过真机控制接口执行抓取与装配。</p>
+        <div class="mechanism-spec">目标位姿 / 运动控制</div>
+      </article>
+      <article class="harness-module">
+        <h4>执行状态反馈</h4>
+        <p>将新的视觉观测与机器人状态写回任务上下文，供后续规划和技能结果核对使用。</p>
+        <div class="mechanism-spec">状态更新 / 结果校验</div>
+      </article>
+    </div>
+    <figure class="deployment-architecture">
+      <div class="shared-harness">
+        <strong>统一 Agent Harness</strong>
+        <div class="shared-planning"><span>VLM Planner</span><span>Task Context</span></div>
+        <div class="shared-runtime">Execution Runtime · Skill Registry · Hooks</div>
+      </div>
+      <svg class="environment-branches" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M50 0V15 M25 30V15H75V30" vector-effect="non-scaling-stroke"/>
+      </svg>
+      <div class="deployment-environments">
+        <div class="harness-module"><strong>RoboCasa365 仿真</strong><span>仿真环境状态</span><span>仿真技能接口</span><span>物理状态反馈</span></div>
+        <div class="harness-module"><strong>Piper 真机</strong><span>SAM 2.1 + RGB-D</span><span>真机技能接口</span><span>视觉与机器人状态</span></div>
+      </div>
+      <figcaption>仿真与真机共用任务规划与执行架构，分别接入各自的感知、控制和反馈接口。</figcaption>
+    </figure>
+  </section>
+
+  <section class="deployment-part" aria-labelledby="real-demo-title">
+    <p class="eyebrow" lang="en">Real-world Demo</p>
+    <h3 id="real-demo-title">真机执行演示</h3>
+    <article class="task-demo">
+      <div class="task-heading">
+        <h4>多阶段齿轮装配 <span lang="en">Gear Assembly</span></h4>
+      </div>
+      <figure class="video-card">
+        <div class="gear-video-placeholder">
+          <svg width="40" height="32" viewBox="0 0 40 32" fill="none" aria-hidden="true"><rect x="1" y="1" width="38" height="30" rx="4"/><path d="M9 1v30M31 1v30M1 10h8M1 22h8M31 10h8M31 22h8"/></svg>
+          <span>真机执行视频待更新</span>
+        </div>
+      </figure>
+    </article>
+  </section>
+</section>
 </main>
+<dialog class="perception-viewer" aria-labelledby="viewer-title">
+  <div class="viewer-toolbar">
+    <h2 id="viewer-title"></h2>
+    <button type="button" class="viewer-scale" aria-pressed="false">原始尺寸</button>
+    <form method="dialog"><button autofocus>关闭</button></form>
+  </div>
+  <div class="viewer-image" role="region" tabindex="0" aria-label="感知结果大图"><img alt=""/></div>
+</dialog>
 <footer class="research-footer"><div><strong>Agent Harness</strong><p>具身智能研究</p></div><a class="other-project" href="../smolvla-rl/">查看 SmolVLA-RL 项目</a><a class="other-project" href="../pi0.5-post-train/">π0.5 真机 VLA 后训练与实时推理优化</a><a class="back-top" href="#top">返回顶部</a></footer>
 </body>
 </html>
