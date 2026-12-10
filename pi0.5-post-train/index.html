@@ -9,7 +9,7 @@
 <meta property="og:description" content="用真机交互数据进行 RECAP 优势条件微调。RTC 对比实验成功率由 50% 提升至 90%，动作生成与 RTC 平均耗时由 113.0 ms 降至 58.0 ms。">
 <meta property="og:type" content="website"><meta property="og:url" content="https://ca-xzz.github.io/embodied-ai-research/pi0.5-post-train/">
 <meta property="og:image" content="https://ca-xzz.github.io/embodied-ai-research/pi0.5-post-train/assets/hero-task.jpg?v=midgrade-20261210">
-<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="../projects.css?v=recap-nav"><link rel="stylesheet" href="pi05.css?v=recap-flow">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="../projects.css?v=recap-nav"><link rel="stylesheet" href="pi05.css?v=hero-summary">
 <script defer src="../projects.js"></script><script defer src="pi05.js?v=recap-flow"></script>
 <link rel="canonical" href="https://ca-xzz.github.io/embodied-ai-research/pi0.5-post-train/"></head>
 <body class="pi05-project">
@@ -32,9 +32,14 @@
 </ul>
 <div class="hero-actions"><a class="button primary" href="#rtc">观看真机对比</a><a class="button secondary" href="#data">查看数据采集</a></div>
 </div>
-<div class="pi-hero-panel">
-<figure class="pi-hero-visual"><div class="pi-visual-heading"><span>PIPER · 真机执行</span><a href="#recap-videos">观看完整视频</a></div><div class="pi-scene"><img src="assets/hero-task.jpg?v=midgrade-20261210" alt="Piper 机械臂的夹爪位于圆盘旁，左侧是香蕉，上方是碗和收纳篮" width="960" height="1480" fetchpriority="high"><div class="pi-scene-notes"><div><span>观测</span><strong>双相机 RGB</strong><p>固定视角与腕部视角</p></div><div><span>策略</span><strong>π0.5 + RTC</strong></div><div><span>执行</span><strong>本地闭环</strong><p>RTX 5070 Laptop GPU</p></div></div></div></figure>
-</div>
+<section class="pi-hero-panel pi-hero-visual" aria-labelledby="pi-execution-heading">
+  <div class="pi-visual-heading"><span id="pi-execution-heading">PIPER · 真机执行</span><a href="#recap-videos">观看完整视频</a></div>
+  <div class="pi-scene-notes">
+    <div><span>观测</span><strong>双相机 RGB</strong><p>固定视角与腕部视角</p></div>
+    <div><span>策略</span><strong>π0.5 + RTC</strong></div>
+    <div><span>执行</span><strong>本地闭环</strong><p>RTX 5070 Laptop GPU</p></div>
+  </div>
+</section>
 <div class="pi-metrics" aria-label="项目指标">
   <div><strong>90<span>%</span></strong><p>RTC 对比成功率</p><small>普通 Chunk 为 50%</small></div>
   <div><strong>58.0<span>ms</span></strong><p>动作生成与 RTC 平均耗时</p><small>优化前 113.0 ms，加速 1.95×</small></div>

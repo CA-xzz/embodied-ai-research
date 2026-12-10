@@ -65,6 +65,14 @@
 }
 .pi-hero .pi-metrics { grid-column: 1 / -1; }
 .pi-hero-panel { min-width: 0; }
+.pi-scene-notes { background: #f7f4fa; }
+.pi-scene-notes > div {
+  display: grid;
+  grid-template-columns: 3em minmax(0, 1fr);
+  align-items: baseline;
+  column-gap: 12px;
+}
+.pi-scene-notes p { grid-column: 2; }
 .pi-hero-panel .pi-tech { margin-top: 1rem; }
 @media (max-width: 850px) {
   .pi-hero .pi-metrics { grid-row: 2; }
