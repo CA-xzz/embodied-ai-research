@@ -102,6 +102,12 @@
 .deployment-part .task-demo { margin-top: 18px; }
 .deployment-part .real-scene-card { width: min(100%, 900px); }
 .deployment-part .real-scene-card video { aspect-ratio: auto; }
+/* Show the single camera view with the same 24px frame as the paired recording. */
+.deployment-part .single-view { width: min(100%, 462px); }
+.deployment-part .single-view video:not(:fullscreen) {
+  aspect-ratio: 592 / 1008;
+  object-fit: cover;
+}
 
 .perception-viewer {
   padding: 0;
