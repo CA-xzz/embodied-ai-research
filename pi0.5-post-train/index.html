@@ -23,12 +23,12 @@
 <section class="pi-hero section-wrap" id="top">
 <div class="pi-hero-copy">
 <h1>π0.5 真机 VLA 后训练<span class="pi-title-tail">与实时推理优化</span></h1>
-<p class="pi-intro">在 Piper 机械臂上微调并部署 π0.5，用真机交互数据改进多物体抓取与放置策略。执行时通过 RTC 衔接动作段，并在 GPU 上加速动作生成。</p>
+<p class="pi-intro">在 Piper 机械臂上微调并部署 π0.5，利用真机交互数据进行 RECAP 强化学习，改进多物体抓取与放置策略。执行时通过 RTC 衔接动作段，并在 GPU 上加速动作生成。</p>
 <ul class="pi-hero-work" aria-label="主要工作">
 <li><b>真机数据与微调</b>用双相机遥操作示范微调 π0.5。</li>
-<li><b>强化学习后训练</b>基于 RLinf 实现 RECAP，用价值模型评估动作段，按优势标签微调策略。</li>
 <li><b>实时控制</b>异步生成下一段动作，用旧段剩余动作引导衔接。</li>
 <li><b>推理优化</b>重放 CUDA Graph，合并投影并预计算时间条件。</li>
+<li><b>强化学习后训练</b>基于 RLinf 实现 RECAP，用价值模型评估动作段，按优势标签微调策略。</li>
 </ul>
 <div class="hero-actions"><a class="button primary" href="#rtc">观看真机对比</a><a class="button secondary" href="#data">查看数据采集</a></div>
 </div>
