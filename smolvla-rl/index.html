@@ -8,12 +8,12 @@
   <div class="wrap ov-hero-grid">
     <div>
       <h1>SmolVLA 强化学习后训练<br><span>与价值引导推理</span></h1>
-      <p class="ov-context">在 LIBERO-10 的十项长程操作任务上，对 450M 参数的 SmolVLA 进行在线 PPO 后训练。结合难度采样和价值引导推理，平均成功率从监督微调后的 65.6% 提升至 73.2%。</p>
+      <p class="ov-context">在 LIBERO-10 中对 450M 参数的 SmolVLA 进行在线 PPO 后训练。训练时优先采样成功率较低的任务，推理时用价值模型筛选动作段。</p>
       <ul class="project-hero-work" aria-label="主要工作">
-        <li><b>在线训练</b>在多个仿真环境中并行采集轨迹，用 PPO 更新策略。</li>
-        <li><b>难度采样</b>根据近期成功率，提高较难任务的采样概率。</li>
-        <li><b>价值模型</b>用成功和失败的轨迹训练模型，为候选动作段评分。</li>
-        <li><b>动作选择</b>推理时生成 4 个候选动作段，依据评分选择下一段动作。</li>
+        <li><b>在线强化学习</b>在多个 LIBERO 环境中并行采集轨迹，用 PPO 更新策略。</li>
+        <li><b>难度感知采样</b>每回合结束后更新任务成功率，提高低成功率任务的采样概率。</li>
+        <li><b>价值引导规划</b>用价值模型给 4 个候选动作段评分，按评分选择下一段动作。</li>
+        <li><b>实验评测</b>在 LIBERO-10 上对比四种方法，每种评测 500 回合。</li>
       </ul>
       <nav aria-label="项目内容导航" class="button-row"><a class="button" href="#method">方法介绍</a><a class="button" href="#joint-training">实验结果</a><a class="button" href="#single-videos">执行视频</a></nav>
     </div>

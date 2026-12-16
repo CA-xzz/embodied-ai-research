@@ -30,12 +30,12 @@
 <section class="hero section-wrap" id="top">
 <div class="hero-copy">
 <h1><span class="project-title-context">面向多阶段操作的机器人 </span>Agent Harness</h1>
-<p class="hero-description">Agent Harness 将语言指令转化为机器人可执行的操作步骤，在 RoboCasa365 中完成吐司制作、咖啡准备和瓶子分类，并在真机上验证齿轮拆装流程。</p>
+<p class="hero-description">Agent Harness 将语言指令转化为可执行的 Python 策略，协调机器人完成多阶段操作。机器人根据每一步的执行结果调整后续动作。</p>
 <ul class="project-hero-work" aria-label="主要工作">
-  <li><b>任务规划</b>视觉语言模型根据指令和场景观测生成 Python 策略。</li>
-  <li><b>技能调用</b>通过统一接口调用几何控制技能和 SmolVLA 策略。</li>
-  <li><b>失败恢复</b>根据执行反馈重试或切换技能，必要时重新规划。</li>
-  <li><b>真机部署</b>用 SAM 2.1 分割齿轮和装配轴，结合深度图确定抓取与装配位置。</li>
+  <li><b>高层任务规划</b>用 VLM 生成 Python 策略，通过条件分支和循环调用技能。</li>
+  <li><b>混合技能库</b>用同一接口调用抓取、放置等几何技能和 SmolVLA 策略。</li>
+  <li><b>Agent Harness 架构</b>每次调用后更新观测，任务未完成时结合失败记录重新规划。</li>
+  <li><b>仿真与真机验证</b>在 RoboCasa365 中测试三项厨房任务，用真机拆装齿轮。</li>
 </ul>
 <div class="hero-actions"><a class="button primary" href="#architecture">查看系统架构</a><a class="button secondary" href="#videos"><svg aria-hidden="true" height="17" viewbox="0 0 15 17" width="15"><path d="M3 2l10 6.5L3 15z" fill="currentColor"></path></svg>观看任务视频</a></div>
 </div>
