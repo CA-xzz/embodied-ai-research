@@ -98,36 +98,11 @@
   border: 0;
 }
 
-.harness-work {
-  padding-top: 30px;
-  padding-bottom: 26px;
-}
-
-.harness-work h2,
 .harness-method > h3,
 .result-note h3 {
   font-size: 1.25rem;
   font-weight: 600;
   line-height: 1.5;
-}
-
-.harness-work ul {
-  margin: 12px 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.harness-work li {
-  display: grid;
-  grid-template-columns: 5.5em 1fr;
-  gap: 6px;
-  margin-top: 6px;
-  color: var(--muted);
-}
-
-.harness-work strong {
-  font-weight: 600;
-  color: var(--purple);
 }
 
 .harness-method.content-section {
@@ -235,15 +210,6 @@
 }
 
 @media (max-width: 560px) {
-  .harness-work li {
-    display: block;
-    margin-top: 10px;
-  }
-
-  .harness-work strong {
-    margin-right: .65em;
-  }
-
   .harness-project .harness-method .report-table th,
   .harness-project .harness-method .report-table td {
     padding: 10px;

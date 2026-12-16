@@ -19,7 +19,7 @@
 <script defer src="architecture.js"></script>
 <link rel="stylesheet" href="deployment.css?v=second-scene"/>
 <script defer src="deployment.js?v=compact-gallery"></script>
-<link href="../projects.css?v=recap-nav" rel="stylesheet"/><script defer="" src="../projects.js"></script><link rel="canonical" href="https://ca-xzz.github.io/embodied-ai-research/agent-harness/"></head>
+<link href="../projects.css?v=hero-work" rel="stylesheet"/><script defer="" src="../projects.js"></script><link rel="canonical" href="https://ca-xzz.github.io/embodied-ai-research/agent-harness/"></head>
 <body class="harness-project">
 <a class="skip-link" href="#main">跳至正文</a>
 <header class="project-header"><div class="project-bar"><a aria-label="具身智能研究首页" class="research-brand" href="../pi0.5-post-train/"><svg aria-hidden="true" height="31" viewbox="0 0 31 32" width="29"><path d="M3 5h8l7 11-7 11H3M13 5h8l7 11-7 11h-8" fill="none" stroke="currentColor" stroke-width="2"></path><circle cx="18" cy="16" fill="#ba674b" r="3"></circle></svg><span>具身智能研究</span></a><nav aria-label="选择项目" class="project-switch"><a href="../pi0.5-post-train/">π0.5 Post train</a><a href="../smolvla-rl/">SmolVLA-RL</a><a aria-current="page" href="../agent-harness/">Agent Harness</a></nav></div><div class="project-subbar"><div class="project-subbar-inner"><span class="project-subtitle">机器人 Agent Harness</span>
@@ -30,8 +30,13 @@
 <section class="hero section-wrap" id="top">
 <div class="hero-copy">
 <h1><span class="project-title-context">面向多阶段操作的机器人 </span>Agent Harness</h1>
-<p class="hero-description">VLM 根据任务目标和场景观测生成 Python 策略，调用几何技能和 SmolVLA 完成多阶段操作。</p>
-<p class="hero-description">每次技能调用都返回执行结果。当前策略可据此调整下一步。若策略结束后任务仍未完成，Harness 可请求重新规划。</p>
+<p class="hero-description">Agent Harness 将语言指令转化为机器人可执行的操作步骤，在 RoboCasa365 中完成吐司制作、咖啡准备和瓶子分类，并在真机上验证齿轮拆装流程。</p>
+<ul class="project-hero-work" aria-label="主要工作">
+  <li><b>任务规划</b>视觉语言模型根据指令和场景观测生成 Python 策略。</li>
+  <li><b>技能调用</b>通过统一接口调用几何控制技能和 SmolVLA 策略。</li>
+  <li><b>失败恢复</b>根据执行反馈重试或切换技能，必要时重新规划。</li>
+  <li><b>真机部署</b>用 SAM 2.1 分割齿轮和装配轴，结合深度图确定抓取与装配位置。</li>
+</ul>
 <div class="hero-actions"><a class="button primary" href="#architecture">查看系统架构</a><a class="button secondary" href="#videos"><svg aria-hidden="true" height="17" viewbox="0 0 15 17" width="15"><path d="M3 2l10 6.5L3 15z" fill="currentColor"></path></svg>观看任务视频</a></div>
 </div>
 <div class="hero-visual">
@@ -44,15 +49,6 @@
 <div><strong>53.3<span>%</span></strong><p>仿真总体成功率 <span>16 / 30</span></p></div>
 <div><strong>3</strong><p>仿真任务 <span>每项 10 回合</span></p></div>
 <div><strong>5</strong><p>对比方法</p></div>
-</div>
-<div class="section-wrap harness-work">
-<h2>主要工作</h2>
-<ul>
-<li><strong>任务规划</strong>VLM 生成含条件分支、循环和技能调用的 Python 策略。</li>
-<li><strong>执行系统</strong>管理任务上下文、注册技能、执行策略并记录反馈。</li>
-<li><strong>机器人技能</strong>统一封装几何控制与 SmolVLA，逐次检查结束条件。</li>
-<li><strong>真机部署</strong>结合 SAM 2.1、RGB-D 反投影与 MAD 滤波实现物体及局部结构的三维定位，适配真机场景感知、几何技能与执行反馈接口。</li>
-</ul>
 </div>
 <section class="section-wrap content-section" id="architecture">
 <div class="section-heading"><h2>系统架构与模块分工</h2></div>

@@ -86,3 +86,19 @@ html{scroll-padding-top:145px}
 @media (max-width: 560px) {
   .report-table :is(th, td) { padding: .65rem .75rem; }
 }
+
+.project-hero-work {
+  display: grid;
+  gap: 7px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 1rem;
+  line-height: 1.75;
+  color: var(--muted);
+}
+.project-hero-work b {
+  margin-right: .75em;
+  color: #513b70;
+  font-weight: 600;
+}
