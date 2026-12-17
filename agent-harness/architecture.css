@@ -154,9 +154,19 @@
   gap: 28px;
 }
 .policy-groups h3 {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 10px;
   font-size: 1.125rem;
   font-weight: 600;
   line-height: 1.5;
+}
+.policy-groups h3 span {
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--purple);
 }
 .policy-groups .project-hero-work {
   margin-top: 12px;
@@ -164,11 +174,6 @@
 }
 @media (max-width: 1050px) {
   .policy-groups { grid-template-columns: 1fr; gap: 22px; }
-}
-.policy-groups .policy-example {
-  margin-top: 12px;
-  color: var(--muted);
-  line-height: 1.75;
 }
 
 .harness-project .result-note h3 {
