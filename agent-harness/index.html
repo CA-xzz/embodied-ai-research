@@ -15,7 +15,7 @@
 <link href="../assets/favicon.svg" rel="icon" type="image/svg+xml"/>
 <link href="../style.css?v=sim-demos" rel="stylesheet"/>
 <script defer="" src="../app.js?v=video-caption"></script>
-<link rel="stylesheet" href="architecture.css?v=report-v2"/>
+<link rel="stylesheet" href="architecture.css?v=policy-v5"/>
 <script defer src="architecture.js"></script>
 <link rel="stylesheet" href="deployment.css?v=second-scene"/>
 <script defer src="deployment.js?v=compact-gallery"></script>
@@ -24,7 +24,7 @@
 <a class="skip-link" href="#main">跳至正文</a>
 <header class="project-header"><div class="project-bar"><a aria-label="具身智能研究首页" class="research-brand" href="../pi0.5-post-train/"><svg aria-hidden="true" height="31" viewbox="0 0 31 32" width="29"><path d="M3 5h8l7 11-7 11H3M13 5h8l7 11-7 11h-8" fill="none" stroke="currentColor" stroke-width="2"></path><circle cx="18" cy="16" fill="#ba674b" r="3"></circle></svg><span>具身智能研究</span></a><nav aria-label="选择项目" class="project-switch"><a href="../pi0.5-post-train/">π0.5 Post train</a><a href="../smolvla-rl/">SmolVLA-RL</a><a aria-current="page" href="../agent-harness/">Agent Harness</a></nav></div><div class="project-subbar"><div class="project-subbar-inner"><span class="project-subtitle">机器人 Agent Harness</span>
 <nav aria-label="当前项目章节" class="section-nav">
-<a href="#top">项目概览</a><a href="#architecture">系统架构</a><a href="#policy">策略规划与执行</a><a href="#skills">机器人技能</a><a href="#recovery">执行反馈与恢复</a><a href="#experiments">仿真实验</a><a href="#videos">仿真执行演示</a><a href="#deployment">真机部署</a>
+<a href="#top">项目概览</a><a href="#architecture">系统架构</a><a href="#policy">策略规划与执行</a><a href="#experiments">仿真实验</a><a href="#videos">仿真执行演示</a><a href="#deployment">真机部署</a>
 </nav></div></div></header>
 <main id="main">
 <section class="hero section-wrap" id="top">
@@ -101,24 +101,36 @@
 </div>
 </section>
 <section id="policy" class="section-wrap content-section harness-method">
-<div class="section-heading"><h2>Code-as-Policy 任务规划与执行</h2></div>
-<h3>规划器的输入与输出</h3>
-
-<div class="report-scroll"><table class="report-table"><thead><tr><th scope="col">规划输入</th><th scope="col">规划输出</th></tr></thead><tbody><tr><td>任务指令、场景图像、机器人与物体状态、执行历史、Skill API</td><td>Python Policy，包括技能调用、条件判断和循环</td></tr></tbody></table></div>
-<h3>Python 策略表达</h3>
-<p>策略用条件分支和循环响应执行结果。下例中，首次抓取返回失败后，策略重新观测，并根据夹持状态决定是否重试。</p>
-<div class="policy-snippet code-panel"><div class="code-title">实际策略片段 <span>咖啡准备 · 抓取杯子</span></div>
-<pre><code>for stage in range(1):
-    state = observe()[&#x27;data&#x27;]
-    if state[&#x27;predicates&#x27;][&#x27;task_success&#x27;]:
-        break
-    if not state[&#x27;predicates&#x27;][&#x27;inside:obj:coffee_machine&#x27;]:
-        lift = grasp(&#x27;obj&#x27;, max_steps=500)
-        if not lift[&#x27;ok&#x27;]:
-            state = observe()[&#x27;data&#x27;]
-            if state[&#x27;predicates&#x27;][&#x27;grasped:obj&#x27;]:
-                lift = grasp(&#x27;obj&#x27;, max_steps=400)</code></pre></div>
-<details class="full-policy"><summary>完整 Python 策略</summary><pre><code>for stage in range(1):
+<div class="section-heading"><h2>任务规划、技能调用与执行反馈</h2></div>
+<div class="policy-groups">
+<div>
+<h3>Code-as-Policy 任务规划与执行</h3>
+<ul class="project-hero-work">
+<li><b>规划器的输入与输出</b>VLM 根据任务指令、场景图像、物体与机器人状态、执行记录和可用技能生成 Python 策略。</li>
+<li><b>Python 策略表达</b>策略用条件分支和循环决定何时调用、重试或切换技能。</li>
+<li><b>策略检查与执行</b>运行前用 AST 检查语法和调用范围，执行时限制运行时间和操作次数。</li>
+</ul>
+</div>
+<div id="skills">
+<h3>机器人技能与 VLA 调用</h3>
+<ul class="project-hero-work">
+<li><b>几何控制技能</b>根据物体位置规划抓取和放置路径，通过指尖接触和抬升稳定性判断抓取是否成功。</li>
+<li><b>SmolVLA 学习型技能</b>根据三路图像、机器人状态和任务标签生成 50 步动作段，执行前逐步检查停止条件。</li>
+<li><b>技能结果与状态更新</b>两类技能通过统一接口返回执行结果、步数和耗时，系统将结果和新观测写入任务上下文。</li>
+</ul>
+</div>
+<div id="recovery">
+<h3>执行反馈与任务恢复</h3>
+<ul class="project-hero-work">
+<li><b>策略内恢复</b>技能调用失败后，当前策略根据返回结果和新观测重试或切换技能。</li>
+<li><b>VLM 重规划</b>策略结束或中断时，若任务尚未完成且剩余步数和规划次数允许，VLM 根据最新观测和失败记录生成后续策略。</li>
+</ul>
+<p class="policy-example">例如，在做咖啡任务时，如果 SmolVLA 未能启动咖啡机，机器人会改用几何控制按下启动键。 <a class="text-link" href="#coffee-demo">查看任务视频</a></p>
+</div>
+</div>
+<details class="full-policy">
+<summary><span>展开</span><span>收起</span>一个完整的 Python 策略示例</summary>
+<pre tabindex="0" aria-label="咖啡任务 Python 策略"><code>for stage in range(1):
     state = observe()[&#x27;data&#x27;]
     if state[&#x27;predicates&#x27;][&#x27;task_success&#x27;]:
         break
@@ -169,50 +181,8 @@
                     shift = move({&#x27;base_position&#x27;:detail[&#x27;base_position&#x27;],&#x27;yaw&#x27;:detail[&#x27;yaw&#x27;]},max_steps=220)
                     if shift[&#x27;ok&#x27;]:
                         press(&#x27;coffee_machine&#x27;,&#x27;start&#x27;,max_steps=180)
-observe()</code></pre></details>
-<h3>策略检查与执行</h3>
-<p>Runtime 用 AST 检查语法和调用范围，只允许注册技能及指定的内置函数。执行时限制运行时间和操作次数，由 Registry 调用技能并收集结果。</p>
-<p>策略结束后，Harness 检查任务完成条件和剩余预算，决定是否再次规划。</p>
-</section>
-<section id="skills" class="section-wrap content-section harness-method">
-<div class="section-heading"><h2>机器人技能与 VLA 调用</h2></div>
-<p class="section-lead">上层策略通过统一的 Skill API 选择技能并传入参数，几何技能和 VLA 技能各自生成动作、返回结果。</p>
-<h3>几何控制技能</h3>
-<p>几何技能利用仿真环境提供的物体位置、接触信息和设备状态，规划路径并执行抓取、放置等操作。</p>
-<p>抓取时先筛选可达姿态，再用指尖接触和抬升稳定性判断是否成功。</p>
-<h3>SmolVLA 学习型技能</h3>
-<p><code>call_vla()</code> 将左、右、腕部三路 RGB 图像、16 维状态和 <code>task_label</code> 送入 SmolVLA。模型生成 50 步动作段，每步 12 维。</p>
-<p>每步动作前检查 <code>until</code>。条件满足、达到 <code>max_steps</code> 或回合步数用尽时结束调用。返回前再检查一次条件，将结果交回当前策略。</p>
-<h3>技能结果与状态更新</h3>
-<p>两类技能均返回 <code>ok</code>、<code>message</code>、<code>data</code>、<code>steps</code> 和 <code>elapsed_seconds</code>。Harness 将结果和新观测写入 Task Context，供后续决策使用。</p>
-</section>
-<section id="recovery" class="section-wrap content-section harness-method">
-<div class="section-heading"><h2>执行反馈与任务恢复</h2></div>
-
-<h3>策略内恢复</h3>
-<p>技能返回失败时，当前策略读取返回值和新观测，按已有分支重试或切换技能。</p>
-<h3>VLM 重规划</h3>
-<p>策略结束或执行异常后，若任务未完成且仍有步数和规划次数，Harness 重新获取观测。Planner 结合当前状态和失败记录生成后续策略。</p>
-<div class="technical-example">
-<div class="example-heading"><h3>实际技能调用示例</h3><a class="text-link" href="#coffee-demo">查看咖啡任务视频</a></div>
-<div class="code-result-grid">
-<div class="code-panel"><div class="code-title">策略调用 <span>咖啡准备</span></div><pre><code>delegated = call_vla(
-    <span class="code-string">'Press the start button above the mug.'</span>,
-    task_label=<span class="code-string">'PrepareCoffee'</span>,
-    until=<span class="code-string">'started:coffee_machine'</span>,
-    max_steps=<span class="code-number">100</span>
-)</code></pre></div>
-<div class="result-panel"><div class="code-title">返回结果 <span>关键字段</span></div><pre><code>{
-  <span class="result-key">"ok"</span>: false,
-  <span class="result-key">"steps"</span>: 100,
-  <span class="result-key">"data"</span>: {
-    <span class="result-key">"predicate_after"</span>: false,
-    <span class="result-key">"vla_actions"</span>: 100
-  }
-}</code></pre></div>
-</div>
-<p class="example-outcome">VLA 执行 100 步后咖啡机仍未启动。同一段策略复查杯子和设备状态，再调用 <code>press()</code> 启动咖啡机。</p>
-</div>
+observe()</code></pre>
+</details>
 </section>
 <section class="experiment-section" id="experiments"><div class="section-wrap content-section">
 <div class="section-heading"><h2>RoboCasa365 仿真实验</h2></div>
