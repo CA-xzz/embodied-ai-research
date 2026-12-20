@@ -6,10 +6,10 @@
 <title>π0.5 真机 VLA 后训练与实时推理优化 · 具身智能研究</title>
 <meta name="description" content="π0.5 真机 VLA 后训练与实时推理优化。在 Piper 机械臂上采集双相机示范并微调 π0.5，用 RLinf 实现 RECAP 强化学习后训练，通过 RTC 衔接动作段并用 CUDA Graph 加速推理。">
 <meta property="og:title" content="π0.5 真机 VLA 后训练与实时推理优化">
-<meta property="og:description" content="用真机交互数据进行 RECAP 优势条件微调。RTC 对比实验成功率由 50% 提升至 90%，动作生成与 RTC 平均耗时由 113.0 ms 降至 58.0 ms。">
+<meta property="og:description" content="用真机交互数据进行 RECAP 优势条件微调。RTC 对比实验成功率由 50% 提升至 90%，动作生成平均耗时由 113.0 ms 降至 58.0 ms。">
 <meta property="og:type" content="website"><meta property="og:url" content="https://ca-xzz.github.io/embodied-ai-research/pi0.5-post-train/">
 <meta property="og:image" content="https://ca-xzz.github.io/embodied-ai-research/pi0.5-post-train/assets/hero-task.jpg?v=midgrade-20261210">
-<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="../projects.css?v=recap-nav"><link rel="stylesheet" href="pi05.css?v=hero-summary">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="../projects.css?v=recap-nav"><link rel="stylesheet" href="pi05.css?v=rtc-training">
 <script defer src="../projects.js"></script><script defer src="pi05.js?v=recap-flow"></script>
 <link rel="canonical" href="https://ca-xzz.github.io/embodied-ai-research/pi0.5-post-train/"></head>
 <body class="pi05-project">
@@ -26,7 +26,7 @@
 <p class="pi-intro">在 Piper 机械臂上微调并部署 π0.5，利用真机交互数据进行 RECAP 强化学习，改进多物体抓取与放置策略。执行时通过 RTC 衔接动作段，并在 GPU 上加速动作生成。</p>
 <ul class="pi-hero-work" aria-label="主要工作">
 <li><b>真机数据与微调</b>用双相机遥操作示范微调 π0.5。</li>
-<li><b>实时控制</b>异步生成下一段动作，用旧段剩余动作引导衔接。</li>
+<li><b>实时控制</b>通过动作前缀训练或 VJP 引导，衔接异步生成的动作段。</li>
 <li><b>推理优化</b>重放 CUDA Graph，合并投影并预计算时间条件。</li>
 <li><b>强化学习后训练</b>基于 RLinf 实现 RECAP，用价值模型评估动作段，按优势标签微调策略。</li>
 </ul>
@@ -41,8 +41,8 @@
   </div>
 </section>
 <div class="pi-metrics" aria-label="项目指标">
-  <div><strong>90<span>%</span></strong><p>RTC 对比成功率</p><small>普通 Chunk 为 50%</small></div>
-  <div><strong>58.0<span>ms</span></strong><p>动作生成与 RTC 平均耗时</p><small>优化前 113.0 ms，加速 1.95×</small></div>
+  <div><strong>90<span>%</span></strong><p>推理时 RTC 成功率</p><small>普通 Chunk 为 50%</small></div>
+  <div><strong>58.0<span>ms</span></strong><p>动作生成平均耗时</p><small>优化前 113.0 ms，加速 1.95×</small></div>
   <div><strong><span>约</span> 10<span>%</span></strong><p>任务成功率提升</p><small>RECAP 后训练目标</small></div>
   <div><strong>15<span>%</span></strong><p>平均任务执行耗时降低</p><small>RECAP 后训练目标</small></div>
 </div>
@@ -123,35 +123,37 @@
 <header class="pi-section-heading"><div><h2>RTC 实时推理与动作衔接</h2></div></header>
 <div class="pi-work-list">
 <article>
-<h3>普通 Action Chunk 推理的问题</h3>
-<p>同步推理要等当前动作段执行完才生成下一段，机械臂可能在等待时停顿。新观测和新的初始噪声也可能使交界处的位置或速度突变。</p>
-</article>
-<article>
 <h3>异步动作生成</h3>
-<p>控制端继续执行队列中的动作，同时启动下一轮推理。新动作段提前就绪，缩短段间等待。</p>
+<p>同步推理时，机械臂执行完当前动作段后需要等待下一段。采用 RTC 后，控制端继续下发队列中的动作，模型同时根据最新观测生成下一段动作。</p>
 </article>
 <article>
-<h3>前缀引导</h3>
-<p>将旧动作段中尚未执行的部分作为参考前缀。在去噪过程中，通过 VJP 反向传播计算引导梯度，修正 Flow Matching 去噪方向，使新旧动作段平滑衔接。</p>
+<h3>推理时 RTC</h3>
+<p>以旧动作段中尚未执行的动作为参考。每一步去噪时，计算新旧动作段在重叠部分的偏差，通过 VJP 修正 Flow Matching 速度场，使两段动作平滑衔接。</p>
 </article>
-<article><h3>参数调整</h3>
+<article><h3>推理时 RTC 参数调整</h3>
 <div class="pi-param-definitions">
-<div><code>refiner</code><p>剩余动作步数降至该阈值时，启动下一轮推理。</p></div>
-<div><code>blend</code><p>新动作段开头接受旧段引导的步数。</p></div>
+<div><code>refiner</code><p>队列中的剩余动作步数降至该阈值时，启动下一轮推理。</p></div>
+<div><code>blend</code><p>新动作段开头接受旧动作段引导的步数。</p></div>
 </div>
-<p>根据推理耗时和控制频率选触发阈值。引导过短时衔接约束较弱，过长则会推迟对新观测的响应。</p>
+<p>根据推理耗时和控制频率设置触发阈值。引导步数过少时，动作切换容易出现突变，过多时会延缓对新观测的响应。</p>
 </article>
 <article><h3>真机对比结果</h3>
 <div class="pi-rtc-intro">
-<p>同一对比任务中，RTC 成功率提高了 40 个百分点。</p>
-<div class="pi-success"><span>RTC 对比实验成功率</span><div><strong>50<small>%</small></strong><span class="pi-success-change">提升至</span><strong>90<small>%</small></strong></div><p><span>普通 Chunk 推理</span><span>RTC 实时推理</span></p></div>
+<p>在同一抓取放置任务中，采用推理时 RTC 后，任务成功率由 50% 提升至 90%。</p>
+<div class="pi-success"><span>真机任务成功率</span><div><strong>50<small>%</small></strong><span class="pi-success-change">提升至</span><strong>90<small>%</small></strong></div><p><span>普通 Chunk 推理</span><span>推理时 RTC</span></p></div>
 </div></article>
 </div>
-<article class="pi-demo"><div class="pi-demo-heading"><h3>同步推理与 RTC 对比</h3></div>
-<figure class="pi-video"><video controlslist="nodownload" controls muted playsinline preload="none" poster="assets/rtc-on-off.jpg" aria-label="RTC 开启与关闭的真机执行对比" width="1280" height="720"><source src="assets/rtc-on-off.mp4" type="video/mp4">浏览器暂不支持视频播放，请更换浏览器后重试。</video><figcaption><div><button type="button" data-fullscreen>全屏观看</button></div></figcaption></figure>
+<article class="pi-demo" id="rtc-parameters"><div class="pi-demo-heading"><h3>推理时 RTC 参数配置对比</h3></div>
+<figure class="pi-video pi-wide-video"><video controlslist="nodownload" controls muted playsinline preload="none" poster="assets/rtc-parameters.jpg" aria-label="推理时 RTC 的六组 refiner 与 blend 参数真机对比" width="1920" height="720"><source src="assets/rtc-parameters.mp4" type="video/mp4">浏览器暂不支持视频播放，请更换浏览器后重试。</video><figcaption><div><button type="button" data-fullscreen>全屏观看</button></div></figcaption></figure>
 </article>
-<article class="pi-demo" id="rtc-parameters"><div class="pi-demo-heading"><h3>RTC 参数配置对比</h3></div>
-<figure class="pi-video pi-wide-video"><video controlslist="nodownload" controls muted playsinline preload="none" poster="assets/rtc-parameters.jpg" aria-label="六组 RTC refiner 与 blend 参数下的真机执行对比" width="1920" height="720"><source src="assets/rtc-parameters.mp4" type="video/mp4">浏览器暂不支持视频播放，请更换浏览器后重试。</video><figcaption><div><button type="button" data-fullscreen>全屏观看</button></div></figcaption></figure>
+<div class="pi-work-list">
+<article>
+<h3>训练时 RTC</h3>
+<p>微调时随机采样推理延迟，保留对应长度的示范动作前缀，只对后续动作加噪并计算 Flow Matching 损失。部署时，将队列中即将执行的动作作为固定前缀，逐步去噪生成后续动作，省去 VJP 反向传播。</p>
+</article>
+</div>
+<article class="pi-demo"><div class="pi-demo-heading"><h3>训练时 RTC 与推理时 RTC 对比</h3></div>
+<figure class="pi-video"><video controlslist="nodownload" controls muted playsinline preload="none" poster="assets/rtc-training-vs-inference.jpg" aria-label="Piper 抓取与放置纸杯，左侧为训练时 RTC，右侧为推理时 RTC" width="1280" height="720"><source src="assets/rtc-training-vs-inference.mp4" type="video/mp4">浏览器暂不支持视频播放，请更换浏览器后重试。</video><figcaption><div><button type="button" data-fullscreen>全屏观看</button></div></figcaption></figure>
 </article>
 </section>
 
@@ -182,11 +184,11 @@
 <div class="pi-work-list pi-subsections">
 <article>
 <h3>推理延迟测试</h3>
-<p>三组使用相同的检查点和输入，比较动作生成与 RTC 阶段的平均耗时。</p>
+<p>使用同一检查点和输入，对比三种计算配置下动作生成的平均耗时。</p>
 </article>
 </div>
 <figure class="pi-subsections">
-<div class="pi-benchmark"><div class="pi-benchmark-title"><h3>动作生成与 RTC 平均耗时</h3></div><div class="pi-bar-row"><div><strong>Eager</strong><span>113.0 <small>ms</small></span></div><div class="pi-bar-track"><span style="--bar:100%"></span></div></div><div class="pi-bar-row"><div><strong>CUDA Graph</strong><span>82.6 <small>ms</small></span></div><div class="pi-bar-track"><span style="--bar:73.07%"></span></div></div><div class="pi-bar-row optimized"><div><strong>CUDA Graph + 计算优化</strong><span>58.0 <small>ms</small></span></div><div class="pi-bar-track"><span style="--bar:51.28%"></span></div></div><div class="pi-benchmark-gain"><div><strong>48.7%</strong><span>耗时降低</span></div><div><strong>1.95×</strong><span>阶段加速</span></div><div><strong>55.1 ms</strong><span>每次平均减少</span></div></div></div>
+<div class="pi-benchmark"><div class="pi-benchmark-title"><h3>动作生成平均耗时</h3></div><div class="pi-bar-row"><div><strong>Eager</strong><span>113.0 <small>ms</small></span></div><div class="pi-bar-track"><span style="--bar:100%"></span></div></div><div class="pi-bar-row"><div><strong>CUDA Graph</strong><span>82.6 <small>ms</small></span></div><div class="pi-bar-track"><span style="--bar:73.07%"></span></div></div><div class="pi-bar-row optimized"><div><strong>CUDA Graph + 计算优化</strong><span>58.0 <small>ms</small></span></div><div class="pi-bar-track"><span style="--bar:51.28%"></span></div></div><div class="pi-benchmark-gain"><div><strong>48.7%</strong><span>耗时降低</span></div><div><strong>1.95×</strong><span>阶段加速</span></div><div><strong>55.1 ms</strong><span>每次平均减少</span></div></div></div>
 
 </figure>
 </div></section>
